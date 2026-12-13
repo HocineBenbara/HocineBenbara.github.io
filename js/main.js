@@ -51,7 +51,7 @@ function switchTab(btn, tabId) {
 }
 
 /* ── Smooth scroll to code block ── */
-function scrollTo(id) {
+function scrollToCodeBlock(id) {
   setTimeout(function () {
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });

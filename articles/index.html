@@ -104,6 +104,8 @@
       .stats-bar { gap: 1.5rem; padding: 1rem 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="../css/scroll-top.css">
+  <script defer src="../js/scroll-top.js"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -135,7 +137,7 @@
 
   <!-- STATS -->
   <div class="stats-bar reveal">
-    <div class="stats-bar-item"><span id="articleCount">8</span> <span class="en">Articles</span><span class="fr">Articles</span></div>
+    <div class="stats-bar-item"><span id="articleCount">9</span> <span class="en">Articles</span><span class="fr">Articles</span></div>
     <div class="stats-bar-item"><span>5</span> <span class="en">Frameworks covered</span><span class="fr">Frameworks couverts</span></div>
     <div class="stats-bar-item"><span>EN / FR</span> <span class="en">Bilingual</span><span class="fr">Bilingue</span></div>
     <div class="stats-bar-item"><span>2025–2026</span></div>
@@ -174,8 +176,33 @@
   <!-- ARTICLES LIST -->
   <div class="articles-list" id="articlesList">
 
+    <!-- Business Central -->
+    <a href="business-central-playwright-vs-selenium.html" class="article-row featured reveal" data-tags="playwright selenium automation" data-timestamp="2026-12-12">
+      <div class="article-row-date">
+        <div class="month">Dec</div>
+        <div class="year">2026</div>
+      </div>
+      <div class="article-row-body">
+        <div class="article-row-tags">
+          <span class="tag">Playwright</span>
+          <span class="tag blue">Selenium</span>
+          <span class="tag blue">Business Central</span>
+          <span class="featured-badge"><span class="en">New</span><span class="fr">Nouveau</span></span>
+        </div>
+        <div class="article-row-title">
+          <span class="en">Business Central ? Playwright vs Selenium</span>
+          <span class="fr">Intégrer des tests Playwright dans un pipeline Bamboo</span>
+        </div>
+        <div class="article-row-desc">
+          <span class="en">The invoice was posted, but the test failed. How I verified the order without billing it twice.</span>
+          <span class="fr">La facture était créée, mais le test avait échoué. Comment j’ai vérifié la commande sans la facturer deux fois.</span>
+        </div>
+      </div>
+      <div class="article-row-arrow">→</div>
+    </a>
+
     <!-- Playwright Bamboo Pipeline -->
-    <a href="playwright-bamboo-pipeline.html" class="article-row featured reveal" data-tags="playwright bamboo cicd automation" data-timestamp="2026-10-07">
+    <a href="playwright-bamboo-pipeline.html" class="article-row reveal" data-tags="playwright bamboo cicd automation" data-timestamp="2026-10-07">
       <div class="article-row-date">
         <div class="month">Oct</div>
         <div class="year">2026</div>
@@ -186,7 +213,6 @@
           <span class="tag blue">Bamboo</span>
           <span class="tag blue">CI/CD</span>
           <span class="tag amber">Smoke Tests</span>
-          <span class="featured-badge"><span class="en">New</span><span class="fr">Nouveau</span></span>
         </div>
         <div class="article-row-title">
           <span class="en">Running Playwright Tests in a Bamboo Pipeline</span>

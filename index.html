@@ -22,54 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- ═══ STYLES POUR LE BOUTON SCROLL TO TOP ═══ -->
-  <style>
-    .scroll-top-btn {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #080c10;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 700;
-      box-shadow: 0 4px 20px rgba(0, 229, 160, 0.3);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(20px);
-      transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
-      z-index: 999;
-    }
-    .scroll-top-btn.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .scroll-top-btn:hover {
-      background: var(--text);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 24px rgba(0, 229, 160, 0.4);
-    }
-    [data-theme="light"] .scroll-top-btn {
-      color: #ffffff;
-    }
-    @media (max-width: 768px) {
-      .scroll-top-btn {
-        bottom: 1.25rem;
-        right: 1.25rem;
-        width: 42px;
-        height: 42px;
-        font-size: 1.1rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/scroll-top.css">
+  <script defer src="js/scroll-top.js"></script>
 </head>
 <body>
 
@@ -311,7 +265,7 @@
           <a href="projects/playwright-framework.html" class="link-btn link-btn-primary">
             <span class="en">→ View Details</span><span class="fr">→ Voir le détail</span>
           </a>
-          <a href="#pw-code" class="link-btn link-btn-secondary" onclick="scrollTo('pw-code')">
+          <a href="#pw-code" class="link-btn link-btn-secondary" onclick="scrollToCodeBlock('pw-code')">
             <span class="en">⌨ View Code</span><span class="fr">⌨ Voir le code</span>
           </a>
           <a href="https://github.com/HocineBenbara/playwright-framework" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
@@ -344,7 +298,7 @@
           <a href="projects/flaui-wpf-automation.html" class="link-btn link-btn-primary">
             <span class="en">→ View Details</span><span class="fr">→ Voir le détail</span>
           </a>
-          <a href="#flaui-code" class="link-btn link-btn-secondary" onclick="scrollTo('flaui-code')">
+          <a href="#flaui-code" class="link-btn link-btn-secondary" onclick="scrollToCodeBlock('flaui-code')">
             <span class="en">⌨ View Code</span><span class="fr">⌨ Voir le code</span>
           </a>
           <a href="https://github.com/HocineBenbara/flaui-wpf-automation" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
@@ -1263,11 +1217,6 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 </footer>
 
 <!-- ══════════════════════════════════════════════════
-     BOUTON SCROLL TO TOP
-══════════════════════════════════════════════════ -->
-<button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="Retour en haut">↑</button>
-
-<!-- ══════════════════════════════════════════════════
      FENÊTRE D'ENVOI DE COURRIEL → info@hocine.ca
 ══════════════════════════════════════════════════ -->
 <style>
@@ -1508,20 +1457,6 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
       window.scrollObserver.observe(el);
     });
   }
-
-  /* ─── BOUTON SCROLL TO TOP ─── */
-  function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  window.addEventListener('scroll', function () {
-    var btn = document.getElementById('scrollTopBtn');
-    if (window.scrollY > 400) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-  });
 
   /* ─── LANCEMENT ─── */
   document.addEventListener('DOMContentLoaded', loadArticles);

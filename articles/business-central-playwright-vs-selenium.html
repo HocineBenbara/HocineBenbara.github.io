@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="16 C# scenarios in Microsoft Dynamics 365. Why I prefer Playwright for dynamic grids, bilingual tests and video recording.">
+  <meta name="author" content="Hocine Benbara">
+  <title>Business Central · Playwright vs Selenium – Hocine Benbara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <style>
+    .article-wrapper {
+      max-width: 760px; margin: 0 auto;
+      padding: 7rem 2rem 6rem; position: relative; z-index: 1;
+    }
+
+    /* HEADER */
+    .article-header { margin-bottom: 2.5rem; }
+    .article-meta {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--muted);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .article-meta .sep { color: var(--border); }
+    .article-tag {
+      padding: 2px 10px; border-radius: 4px;
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      color: var(--accent);
+    }
+    .article-title {
+      font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .article-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.87rem; color: var(--muted); line-height: 1.85;
+    }
+
+    /* TAGS ROW */
+    .article-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+
+    /* DIVIDER */
+    .article-divider {
+      height: 1px; background: var(--border); margin: 2rem 0; position: relative;
+    }
+    .article-divider::before {
+      content: ''; position: absolute; left: 0; top: -1px;
+      width: 48px; height: 2px; background: var(--accent);
+    }
+
+    /* BODY */
+    .article-body { line-height: 1.85; }
+    .article-body h2 {
+      font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 2.5rem 0 1rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .article-body h2::before {
+      content: ''; width: 3px; height: 1.2rem;
+      background: var(--accent); border-radius: 2px; flex-shrink: 0;
+    }
+    .article-body p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem; color: var(--muted);
+      margin-bottom: 1.1rem; line-height: 1.95;
+    }
+    .article-body strong { color: var(--text); font-weight: 700; }
+
+    /* CODE BLOCK */
+    .code-snippet {
+      background: #060809; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; margin: 1.5rem 0;
+    }
+    .code-snippet-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.6rem 1rem; background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-snippet-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: var(--muted);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .code-dots { display: flex; gap: 5px; }
+    .code-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-dots .d1 { background: #ff5f57; }
+    .code-dots .d2 { background: #febc2e; }
+    .code-dots .d3 { background: #28c840; }
+    .code-snippet pre {
+      padding: 1.25rem 1.5rem; margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem; line-height: 1.85; color: #c9d1d9;
+      overflow-x: auto; white-space: pre;
+    }
+
+    /* Feature list */
+    .feature-list { list-style: none; margin: 1rem 0 1.5rem; }
+    .feature-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .f-icon {
+      width: 24px; height: 24px; border-radius: 5px;
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* HTTP method badges */
+    .http { display: inline-block; padding: 1px 7px; border-radius: 3px; font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; margin-right: 4px; }
+    .http-get    { background: rgba(0,229,160,0.12); color: #00e5a0; }
+    .http-post   { background: rgba(59,130,246,0.12); color: #3b82f6; }
+    .http-put    { background: rgba(245,158,11,0.12); color: #f59e0b; }
+    .http-delete { background: rgba(248,113,113,0.12); color: #f87171; }
+    .http-status { display: inline-block; padding: 1px 7px; border-radius: 3px; font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; margin: 0 2px; }
+    .s-200 { background: rgba(0,229,160,0.12); color: #00e5a0; }
+    .s-201 { background: rgba(59,130,246,0.12); color: #3b82f6; }
+    .s-400 { background: rgba(248,113,113,0.12); color: #f87171; }
+
+    /* Callout */
+    .callout {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem; margin: 1.75rem 0;
+    }
+    .callout.warning { border-left-color: var(--accent3); }
+    .callout p { margin: 0; }
+
+    /* Flow diagram */
+    .flow {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 0; margin: 1.5rem 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    }
+    .flow-step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.55rem 0.9rem;
+      color: var(--muted); white-space: nowrap;
+      transition: border-color 0.2s;
+    }
+    .flow-step:hover { border-color: var(--accent); color: var(--accent); }
+    .flow-arrow { color: var(--muted); padding: 0 6px; font-size: 0.8rem; }
+
+    /* Nav back */
+    .nav-back {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+      color: var(--muted); text-decoration: none;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* Article footer */
+    .article-footer {
+      margin-top: 4rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-back {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      color: var(--muted); text-decoration: none;
+      text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s;
+    }
+    .footer-back:hover { color: var(--accent); }
+    .footer-sig { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+    .footer-sig span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .article-wrapper { padding: 6rem 1.25rem 4rem; }
+      .flow { gap: 4px; }
+      .article-footer { flex-direction: column; gap: 1rem; }
+    }
+
+    .article-body a{color:var(--accent);text-underline-offset:4px}
+    .article-body code{color:var(--text);overflow-wrap:anywhere}
+    .article-title{overflow-wrap:anywhere}
+    .proof{padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:12px;background:var(--tag-bg);margin:1.7rem 0}
+    .proof div{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.6rem 0;font-size:.92rem}
+    .proof div+div{border-top:1px solid var(--border)}
+    .proof b{font-family:monospace;color:var(--accent)}
+    .proof div:first-child b{color:var(--accent3)}
+    .article-body .sample{padding:1rem;border:1px solid var(--border);border-radius:10px;overflow:auto;font-size:.83rem}
+    .sample code{overflow-wrap:normal;white-space:pre}
+    .article-meta{flex-wrap:wrap}
+    @media(max-width:600px){nav{padding-inline:12px}.nav-logo{font-size:12px}.nav-back{font-size:11px}.article-wrapper{padding-inline:1rem}}
+
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1.3rem 0}
+    .pair>div{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:10px;padding:16px;min-width:0}
+    .pair>div+div{border-top-color:var(--accent3)}
+    .pair h3{font-size:1.17rem;margin-bottom:.7rem}
+    .pair pre{font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+    .pair p:last-child{margin-bottom:0}
+    .compare{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;margin:1.3rem 0;font-size:.92rem;line-height:1.5}
+    .compare th,.compare td{padding:12px 9px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+    .compare th:first-child{width:23%}
+    .compare thead{background:var(--tag-bg);color:var(--accent)}
+    @media(max-width:620px){.pair{grid-template-columns:1fr}.compare{font-size:.81rem}.compare th,.compare td{padding:9px 4px}.compare th:first-child{width:26%}}
+  </style>
+  <link rel="stylesheet" href="../css/scroll-top.css">
+  <script defer src="../js/scroll-top.js"></script>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">// hocine.benbara</a>
+  <a href="../index.html#articles" class="nav-back">← <span class="en">Articles</span><span class="fr">Articles</span></a>
+  <div class="nav-controls">
+    <button class="ctrl-btn" id="langBtn"  onclick="toggleLang()">FR</button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+  </div>
+</nav>
+
+<div class="article-wrapper">
+
+<header class="article-header">
+    <div class="article-meta"><span class="article-tag">QA · Dynamics 365</span><span class="en" lang="en">December 12, 2026</span><span class="fr" lang="fr">12 décembre 2026</span><span>Hocine Benbara</span></div>
+    <h1 class="article-title">Business Central · Playwright vs Selenium</h1>
+    <p class="article-subtitle"><span class="en" lang="en">16 C# scenarios in Microsoft Dynamics 365. Why I prefer Playwright for dynamic grids, bilingual tests and video recording.</span><span class="fr" lang="fr">16 scénarios en C# sur Microsoft Dynamics 365. Pourquoi je privilégie Playwright pour les grilles dynamiques, les tests bilingues et la vidéo.</span></p>
+    <div class="article-tags"><span class="tag">Playwright</span><span class="tag blue">Selenium</span><span class="tag amber">C#</span><span class="tag">NUnit</span><span class="tag blue">.NET 9</span></div>
+  </header>
+  <div class="article-divider"></div>
+  <main class="article-body">
+<p><span class="en" lang="en">Adding a sales order line in Business Central looks simple. I select an item, type a quantity and leave the cell. To automate that gesture, the test must find the right grid inside an iframe, activate the cell and wait for the input to become editable. Those three operations are where <strong>Playwright has the edge in my project</strong>.</span><span class="fr" lang="fr">Dans Business Central, ajouter une ligne de commande paraît simple. Je sélectionne un article, je saisis une quantité et je quitte la cellule. Pour automatiser ce geste, le test doit trouver la bonne grille dans une iframe, activer la cellule et attendre que le champ accepte la saisie. C’est sur ces trois opérations que <strong>Playwright prend l’avantage dans mon projet</strong>.</span></p>
+<p><span class="en" lang="en">I implemented the same 16 scenarios in Selenium WebDriver and Playwright, keeping C#, NUnit and the Page Object Model. The scenarios cover sign-in, customers, items, vendors and the sales cycle through invoicing. Here is how the choice of framework affects writing and maintaining those tests.</span><span class="fr" lang="fr">J’ai repris les mêmes 16 scénarios avec Selenium WebDriver et Playwright, en gardant C#, NUnit et le modèle Page Object. Les parcours couvrent la connexion, les clients, les articles, les fournisseurs et le cycle de vente jusqu’à la facturation. Voici ce que change le choix du framework quand on écrit et entretient ces tests.</span></p>
+<h2><span class="en" lang="en">Technical comparison</span><span class="fr" lang="fr">Comparaison technique</span></h2>
+<table class="compare"><thead><tr><th><span class="en" lang="en">Criterion</span><span class="fr" lang="fr">Critère</span></th><th>Playwright</th><th>Selenium</th></tr></thead><tbody>
+<tr><th><span class="en" lang="en">Locators</span><span class="fr" lang="fr">Localisateurs</span></th><td><span class="en" lang="en">GetByRole matches roles and accessible names.</span><span class="fr" lang="fr">Recherche par rôle et nom accessible avec GetByRole.</span></td><td><span class="en" lang="en">By selectors and a label helper in my implementation.</span><span class="fr" lang="fr">Sélecteurs By et utilitaire de lecture des libellés dans mon projet.</span></td></tr>
+<tr><th><span class="en" lang="en">Waiting</span><span class="fr" lang="fr">Attentes</span></th><td><span class="en" lang="en">FillAsync waits for a visible, enabled, editable field.</span><span class="fr" lang="fr">FillAsync attend un champ visible, activé et modifiable.</span></td><td><span class="en" lang="en">WebDriverWait evaluates the condition defined for the field.</span><span class="fr" lang="fr">WebDriverWait évalue la condition définie pour le champ.</span></td></tr>
+<tr><th><span class="en" lang="en">Iframe</span><span class="fr" lang="fr">Iframe</span></th><td><span class="en" lang="en">FrameLocator scopes the lookup to a frame.</span><span class="fr" lang="fr">FrameLocator associe la recherche au cadre voulu.</span></td><td><span class="en" lang="en">SwitchTo changes the driver’s active context.</span><span class="fr" lang="fr">SwitchTo change le contexte actif du pilote.</span></td></tr>
+<tr><th><span class="en" lang="en">Assertions</span><span class="fr" lang="fr">Assertions</span></th><td><span class="en" lang="en">Expect retries locator assertions within the timeout.</span><span class="fr" lang="fr">Expect réévalue les assertions sur les locators jusqu’au délai prévu.</span></td><td><span class="en" lang="en">An explicit wait can precede an NUnit assertion.</span><span class="fr" lang="fr">Une attente explicite peut précéder une assertion NUnit.</span></td></tr>
+<tr><th><span class="en" lang="en">Sessions</span><span class="fr" lang="fr">Sessions</span></th><td><span class="en" lang="en">Multiple isolated contexts in one browser.</span><span class="fr" lang="fr">Plusieurs contextes isolés dans un même navigateur.</span></td><td><span class="en" lang="en">A fresh ChromeDriver session per test in my setup.</span><span class="fr" lang="fr">Une session ChromeDriver neuve par test dans ma configuration.</span></td></tr>
+<tr><th><span class="en" lang="en">Video</span><span class="fr" lang="fr">Vidéo</span></th><td><span class="en" lang="en">WebM recording built into the context.</span><span class="fr" lang="fr">Enregistrement WebM intégré au contexte.</span></td><td><span class="en" lang="en">Chrome capture and MP4 encoding with FFmpeg in my suite.</span><span class="fr" lang="fr">Capture Chrome et encodage MP4 avec FFmpeg dans ma suite.</span></td></tr>
+<tr><th><span class="en" lang="en">Maintenance</span><span class="fr" lang="fr">Maintenance</span></th><td><span class="en" lang="en">The locator resolves the editor again as the grid changes.</span><span class="fr" lang="fr">Le locator retrouve le champ quand la grille évolue.</span></td><td><span class="en" lang="en">My helper checks the current cell and active input.</span><span class="fr" lang="fr">Mon utilitaire vérifie la cellule courante et le champ actif.</span></td></tr>
+<tr><th><span class="en" lang="en">Diagnostics</span><span class="fr" lang="fr">Diagnostic</span></th><td><span class="en" lang="en">Trace Viewer can replay actions and show DOM snapshots.</span><span class="fr" lang="fr">Trace Viewer permet de revoir les actions et les états du DOM.</span></td><td><span class="en" lang="en">My suite combines screenshots, video and an HTML report.</span><span class="fr" lang="fr">Ma suite réunit captures, vidéo et rapport HTML.</span></td></tr>
+<tr><th><span class="en" lang="en">Network</span><span class="fr" lang="fr">Réseau</span></th><td><span class="en" lang="en">RouteAsync can intercept requests and simulate responses.</span><span class="fr" lang="fr">RouteAsync permet d’intercepter les requêtes et de simuler les réponses.</span></td><td><span class="en" lang="en">Network interception via WebDriver BiDi or Chrome DevTools, depending on browser support.</span><span class="fr" lang="fr">Interception via WebDriver BiDi ou Chrome DevTools selon le navigateur.</span></td></tr>
+<tr><th><span class="en" lang="en">Scaling</span><span class="fr" lang="fr">Exécution à grande échelle</span></th><td><span class="en" lang="en">NUnit can run isolated tests in parallel.</span><span class="fr" lang="fr">NUnit peut exécuter des tests isolés en parallèle.</span></td><td><span class="en" lang="en">NUnit supports parallel tests, and Selenium Grid distributes browser sessions across machines.</span><span class="fr" lang="fr">NUnit permet le parallélisme et Selenium Grid répartit les sessions entre plusieurs machines.</span></td></tr>
+</tbody></table>
+<h2><span class="en" lang="en">1. Staying in the right frame</span><span class="fr" lang="fr">1. Garder la bonne iframe en vue</span></h2>
+<p><span class="en" lang="en">Global search lives on the main page. Customer cards open inside an embedded frame. Here is how my two <code>Ui.cs</code> files access that frame.</span><span class="fr" lang="fr">La barre de recherche globale se trouve sur la page principale. Les fiches clients s’ouvrent dans un cadre intégré. Voici comment mes deux classes <code>Ui.cs</code> accèdent à ce cadre.</span></p>
+<div class="pair"><div><h3>Playwright</h3><pre><code>public static IFrameLocator App(IPage page) =&gt;
+    page.FrameLocator(&quot;iframe[src*=&#x27;runinframe=1&#x27;]&quot;);</code></pre></div><div><h3>Selenium</h3><pre><code>public void Top() =&gt; driver.SwitchTo().DefaultContent();
+public void App()
+{
+    Top();
+    driver.SwitchTo().Frame(Get(&quot;iframe[src*=&#x27;runinframe=1&#x27;]&quot;));
+}</code></pre></div></div>
+<p><span class="en" lang="en">With <strong>Playwright</strong>, I can keep a reference to the main page and another to the frame. The code tells me where each lookup runs. With <strong>Selenium</strong>, I group context changes into two methods. When reading a scenario, I also need to track the driver’s active frame.</span><span class="fr" lang="fr">Avec <strong>Playwright</strong>, je peux conserver une référence à la page principale et une autre au cadre. Le code indique immédiatement où chercher. Avec <strong>Selenium</strong>, je regroupe les changements de contexte dans deux méthodes. Quand je relis un scénario, je dois aussi suivre le cadre actif du pilote.</span></p>
+<h2><span class="en" lang="en">2. Entering a quantity in the grid</span><span class="fr" lang="fr">2. Saisir une quantité dans la grille</span></h2>
+<p><span class="en" lang="en">In TC008, the cell initially displays text. Clicking it reveals an input. The following excerpts come from both versions of <code>SalesOrderPage.cs</code>.</span><span class="fr" lang="fr">Dans TC008, une cellule affiche d’abord du texte. Un clic fait apparaître le champ de saisie. Les extraits suivants viennent des deux versions de <code>SalesOrderPage.cs</code>.</span></p>
+<div class="pair"><div><h3>Playwright</h3><pre><code>private async Task EnterAsync(string name, string value)
+{
+    var field = LineField(name);
+    if (!await field.IsEditableAsync()) await field.ClickAsync();
+    var editor = field.And(Lines.Locator(&quot;input:not([readonly]):visible, textarea:not([readonly]):visible, [contenteditable=true]:visible&quot;));
+    await editor.FillAsync(value);
+    await editor.PressAsync(&quot;Tab&quot;);
+}</code></pre></div><div><h3>Selenium</h3><pre><code>private void Enter(bool qty, string value)
+{
+    var field = LineField(qty);
+    if (field.TagName != &quot;input&quot; || field.GetDomAttribute(&quot;readonly&quot;) != null) ui.Click(field);
+    var input = ui.Wait(() =&gt;
+    {
+        var active = ui.Driver.SwitchTo().ActiveElement();
+        var current = LineField(qty);
+        if (current.TagName == &quot;input&quot; &amp;&amp; current.GetDomAttribute(&quot;readonly&quot;) == null) return current;
+        return active.TagName == &quot;input&quot; &amp;&amp; Lines.FindElements(By.CssSelector(&quot;input&quot;)).Contains(active) ? active : null;
+    }, &quot;Editable sales cell&quot;);
+    ui.Fill(input, value, Keys.Tab);
+}</code></pre></div></div>
+<p><span class="en" lang="en">Playwright resolves the locator again when each action runs. I describe the control I want, and <code>FillAsync</code> waits until it is ready. With Selenium, I explicitly check whether the input is active and belongs to the grid. This gives me control at the cost of more synchronization logic to maintain.</span><span class="fr" lang="fr">Le gain avec Playwright tient à la façon dont le locator retrouve le champ au moment de chaque action. Je décris le contrôle attendu et <code>FillAsync</code> attend qu’il soit prêt. Avec Selenium, je vérifie explicitement si le champ est devenu actif et s’il appartient à la grille. Cette précision me donne du contrôle, avec davantage de logique à maintenir.</span></p>
+<p><span class="en" lang="en">Both suites use the same business criterion. After reopening the order, I verify that the line contains item <strong>1936-S</strong> and the saved quantity is <strong>1</strong>.</span><span class="fr" lang="fr">Dans les deux suites, le critère métier reste identique. Après avoir rouvert la commande, je vérifie que la ligne contient l’article <strong>1936-S</strong> et que la quantité enregistrée est <strong>1</strong>.</span></p>
+<h2><span class="en" lang="en">3. Testing in French and English</span><span class="fr" lang="fr">3. Tester en français et en anglais</span></h2>
+<p><span class="en" lang="en">In the French posted sales shipments list, “Rechercher” opens the list filter and “Rechercher des écritures” starts a different operation. The actions share their first word, so the role alone is not enough.</span><span class="fr" lang="fr">Dans la liste des livraisons ventes reportées, « Rechercher » ouvre le filtre de la liste et « Rechercher des écritures » lance une autre fonction. Le premier mot est commun aux deux actions. Le rôle seul ne suffit donc pas.</span></p>
+<p><span class="en" lang="en">With Playwright, I combine the role, accessible name and, when needed, the control title. With Selenium, my helper reads those attributes from the DOM. Both implementations keep English and French labels in <code>Labels.cs</code>, giving me one place to add a translation.</span><span class="fr" lang="fr">Avec Playwright, je combine le rôle, le nom accessible et, au besoin, le titre du contrôle. Avec Selenium, mon utilitaire inspecte ces attributs dans le DOM. Les deux versions partagent le même principe de conception — centraliser les libellés français et anglais dans <code>Labels.cs</code>. Pour ajouter une traduction, je sais exactement quel fichier modifier.</span></p>
+<h2><span class="en" lang="en">4. Recording and reviewing a workflow</span><span class="fr" lang="fr">4. Enregistrer et revoir un parcours</span></h2>
+<p><span class="en" lang="en">To demonstrate customer creation on my portfolio, I enable video directly in the Playwright browser context. The project keeps the WebM recording alongside screenshots and the HTML report. To produce an MP4 with Selenium, I added capture through the Chrome DevTools Protocol and FFmpeg encoding.</span><span class="fr" lang="fr">Pour présenter une création de client sur mon portfolio, Playwright me permet d’activer la vidéo directement dans le contexte du navigateur. Mon projet conserve le fichier WebM avec les captures et le rapport HTML. Pour obtenir un MP4 avec Selenium, j’ai ajouté une capture via le protocole DevTools de Chrome et un encodage FFmpeg.</span></p>
+<p><span class="en" lang="en">Playwright also offers <strong>Trace Viewer</strong>. Enabling tracing would let me review each action, inspect DOM snapshots and examine network activity. This would complement the videos already available in the repository.</span><span class="fr" lang="fr">Playwright propose aussi <strong>Trace Viewer</strong>. En activant les traces, je pourrais revoir chaque action, examiner le DOM et consulter les échanges réseau. Cette option compléterait les vidéos déjà disponibles dans le dépôt.</span></p>
+<h2><span class="en" lang="en">When would I choose Selenium?</span><span class="fr" lang="fr">Quand choisir Selenium ?</span></h2>
+<p><span class="en" lang="en">For a team already running Selenium Grid across several machines and browser versions, I would start by reusing that infrastructure. I also like the Selenium suite’s <code>PostedDocumentPage</code> class. It combines checks shared by shipments and invoices. I would reuse that design in the Playwright suite.</span><span class="fr" lang="fr">Pour une équipe qui exploite déjà Selenium Grid sur plusieurs machines et versions de navigateurs, je commencerais par réutiliser cette infrastructure. Dans mon projet, je retiens aussi la classe <code>PostedDocumentPage</code> de la suite Selenium. Elle regroupe les vérifications communes aux livraisons et aux factures. Je reprendrais cette conception dans la suite Playwright.</span></p>
+<h2><span class="en" lang="en">My choice for Business Central</span><span class="fr" lang="fr">Mon choix pour Business Central</span></h2>
+<p><span class="en" lang="en"><strong>For a new Business Central project, I would choose Playwright.</strong> Locators help me work with dynamic controls, built-in waiting simplifies data entry and video takes less setup. These benefits matter every time I add a scenario or a screen changes.</span><span class="fr" lang="fr"><strong>Pour un nouveau projet Business Central, je choisirais Playwright.</strong> Les locators me permettent de suivre les éléments dynamiques, les attentes intégrées simplifient la saisie et la vidéo demande moins de configuration. Ces avantages comptent chaque fois que j’ajoute un scénario ou qu’un écran évolue.</span></p>
+<p><span class="en" lang="en">The deciding factor for me is maintenance. When I revisit TC008, I want to see which item was ordered and how many units were saved. With Playwright, I can express that check with less code to track which cell has focus.</span><span class="fr" lang="fr">Le critère décisif pour moi, c’est la maintenance. Quand je relis TC008, je veux repérer tout de suite quel article a été commandé et quelle quantité a été enregistrée. Avec Playwright, je peux exprimer cette vérification en consacrant moins de code au suivi de la cellule active.</span></p>
+<h2><span class="en" lang="en">Technical references</span><span class="fr" lang="fr">Documentation technique</span></h2>
+<a href="https://playwright.dev/dotnet/docs/actionability">Playwright · Auto-waiting ↗</a><br>
+<a href="https://playwright.dev/dotnet/docs/frames">Playwright · Frames ↗</a><br>
+<a href="https://playwright.dev/dotnet/docs/videos">Playwright · Videos ↗</a><br>
+<a href="https://playwright.dev/dotnet/docs/trace-viewer">Playwright · Trace Viewer ↗</a><br>
+<a href="https://www.selenium.dev/documentation/webdriver/waits/">Selenium · Waiting strategies ↗</a><br>
+<a href="https://www.selenium.dev/documentation/grid/">Selenium · Grid ↗</a><br>
+<h2><span class="en" lang="en">Explore the project</span><span class="fr" lang="fr">Explorer le projet</span></h2>
+    <p><span class="en" lang="en"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium">Source code on GitHub ↗</a></span><span class="fr" lang="fr"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium">Code source sur GitHub ↗</a></span></p>
+    <p><span class="en" lang="en"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium/blob/main/docs/Comparison.en.md">Comparison report ↗</a></span><span class="fr" lang="fr"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium/blob/main/docs/Comparison.md">Rapport comparatif ↗</a></span></p>
+    <p><span class="en" lang="en"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium/tree/main/Playwright/Videos">14 Playwright test recordings ↗</a></span><span class="fr" lang="fr"><a href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium/tree/main/Playwright/Videos">14 vidéos des tests Playwright ↗</a></span></p>
+  </main>
+  <footer class="article-footer reveal">
+    <a href="../index.html#articles" class="footer-back">
+      ← <span class="en">Back to articles</span><span class="fr">Retour aux articles</span>
+    </a>
+    <div class="footer-sig">Hocine Benbara · <span>2026</span></div>
+  </footer>
+
+</div><!-- /article-wrapper -->
+
+<script>
+  (function () {
+    var t = localStorage.getItem('theme') || 'dark';
+    var l = localStorage.getItem('lang')  || 'en';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang',  l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var t = document.documentElement.getAttribute('data-theme');
+    var l = document.documentElement.getAttribute('data-lang');
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '☀' : '🌙';
+    document.getElementById('langBtn').textContent  = l === 'en'   ? 'FR' : 'EN';
+  });
+
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀';
+    localStorage.setItem('theme', next);
+  }
+
+  function toggleLang() {
+    var html = document.documentElement;
+    var isEN = html.getAttribute('data-lang') === 'en';
+    var next = isEN ? 'fr' : 'en';
+    html.setAttribute('data-lang', next);
+    html.setAttribute('lang', next);
+    document.getElementById('langBtn').textContent = isEN ? 'EN' : 'FR';
+    localStorage.setItem('lang', next);
+  }
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>
