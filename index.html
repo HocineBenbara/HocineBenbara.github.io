@@ -1194,7 +1194,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
       <span class="fr">Besoin d'un coup de main en QA ? Je suis disponible pour aider sur la stratégie de tests, l'automatisation (Playwright, FlaUI, Selenium), les tests d'API ou l'intégration CI/CD. N'hésitez pas à me contacter.</span>
     </p>
     <div class="contact-links">
-      <a href="mailto:info@hocine.ca" class="btn-primary" onclick="openMailModal(event)">
+      <a href="mailto:contact@hocine.ca" class="btn-primary" onclick="openMailModal(event)">
         <span class="en">✉ Send an Email</span><span class="fr">✉ Envoyer un e-mail</span>
       </a>
       <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
@@ -1217,7 +1217,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 </footer>
 
 <!-- ══════════════════════════════════════════════════
-     FENÊTRE D'ENVOI DE COURRIEL → info@hocine.ca
+     FENÊTRE D'ENVOI DE COURRIEL → contact@hocine.ca
 ══════════════════════════════════════════════════ -->
 <style>
   .mail-overlay { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.6); backdrop-filter:blur(4px); }
@@ -1254,7 +1254,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
     <h3 id="mailTitle"><span class="en">Send me a message</span><span class="fr">M'envoyer un message</span></h3>
     <div class="mail-to">
       <span class="en">To:</span><span class="fr">À :</span>
-      <strong>info@hocine.ca</strong>
+      <strong>contact@hocine.ca</strong>
       <button type="button" class="mail-copy" id="mailCopyBtn" onclick="copyMailAddress()"><span class="en">Copy</span><span class="fr">Copier</span></button>
     </div>
     <form id="mailForm" onsubmit="sendMail(event)">
@@ -1286,7 +1286,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 </div>
 
 <script>
-  var MAIL_TO = 'info@hocine.ca';
+  var MAIL_TO = 'contact@hocine.ca';
   function openMailModal(e) {
     if (e) e.preventDefault();
     document.getElementById('mailOverlay').classList.add('open');
