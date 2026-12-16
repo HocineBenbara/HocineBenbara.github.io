@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Geometry from the icon drawing in IsoBrowser.cmd -->
+  <circle cx="32" cy="32" r="30" fill="#2563eb"/>
+  <g fill="none" stroke="white" stroke-width="4">
+    <circle cx="32" cy="32" r="18"/>
+    <ellipse cx="32" cy="32" rx="8" ry="18"/>
+    <path d="M14 32H50"/>
+  </g>
+</svg>

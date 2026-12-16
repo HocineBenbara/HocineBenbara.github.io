@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hocine Benbara – Spécialiste en qualité logicielle. Automatisation de tests, détection d'anomalies, web, desktop et jeux vidéo.">
+  <meta name="description" content="Hocine Benbara – Spécialiste en qualité logicielle. Automatisation des tests ERP sur Dynamics 365 Business Central, SAP S/4HANA et Oracle JD Edwards avec Playwright et Selenium.">
   <meta name="author" content="Hocine Benbara">
   <title>Hocine Benbara – Software Quality Specialist</title>
 
@@ -40,6 +40,7 @@
     <li><a href="#projects"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
     <li><a href="#guide">Guide</a></li>
     <li><a href="#side"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="#qa-tools"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
     <li><a href="#trailhead">Trailhead</a></li>
     <li><a href="#articles">Articles</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -58,18 +59,22 @@
   <div class="orb orb-2"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">
-      <span class="en">Software Quality Specialist – Test Automation &amp; Analysis</span>
-      <span class="fr">Spécialiste en qualité logicielle – Automatisation &amp; Analyse de tests</span>
+      <span class="en">Test automation · ERP, web &amp; desktop</span>
+      <span class="fr">Tests automatisés · ERP, web et desktop</span>
     </div>
     <h1 class="hero-name">Hocine<br><span>Benbara</span></h1>
     <p class="hero-title">
       <span class="en">Software Quality Specialist – Test Automation &amp; Analysis</span>
       <span class="fr">Spécialiste en qualité logicielle – Automatisation &amp; Analyse de tests</span>
     </p>
-    <p class="hero-desc">
-      <span class="en">Detecting anomalies, automating test scenarios and ensuring software reliability across web, desktop and game applications.</span>
-      <span class="fr">Détecter les anomalies, automatiser les scénarios de tests et garantir la fiabilité des logiciels, sites web et jeux vidéo.</span>
-    </p>
+    <a class="hero-erp" href="#erp-projects">
+      <span class="erp-label"><span class="en">Explore my 3 ERP projects</span><span class="fr">Voir mes 3 projets ERP</span> ↓</span>
+      <span class="erp-platforms">
+        <span><span>Dynamics 365 Business Central</span></span>
+        <span><span>SAP S/4HANA</span></span>
+        <span><span>Oracle JD Edwards</span></span>
+      </span>
+    </a>
     <div class="hero-tags">
       <span class="tag">Playwright / TypeScript</span>
       <span class="tag">FlaUI / C#</span>
@@ -155,6 +160,14 @@
     <div class="section-line"></div>
   </div>
   <div class="skills-grid">
+    <div class="skill-group erp-skills reveal">
+      <div class="skill-group-title"><span class="en">ERP test automation</span><span class="fr">Automatisation des tests ERP</span></div>
+      <div class="skill-pills">
+        <span class="skill-pill">Microsoft Dynamics 365 Business Central</span>
+        <span class="skill-pill">SAP S/4HANA Cloud · Fiori</span>
+        <span class="skill-pill">Oracle JD Edwards</span>
+      </div>
+    </div>
     <div class="skill-group reveal">
       <div class="skill-group-icon">🤖</div>
       <div class="skill-group-title"><span class="en">Test Automation</span><span class="fr">Automatisation</span></div>
@@ -222,6 +235,39 @@
     <span class="section-num">03</span>
     <h2 class="section-title"><span class="en">QA Projects</span><span class="fr">Projets QA</span></h2>
     <div class="section-line"></div>
+  </div>
+
+  <div id="erp-projects" class="erp-projects">
+    <h3 class="erp-label"><span class="en">ERP test automation</span><span class="fr">Automatisation des tests ERP</span></h3>
+    <div class="side-grid">
+      <article class="project-card reveal">
+        <h4 class="project-title">Microsoft Dynamics 365 Business Central</h4>
+        <p class="project-desc">
+          <span class="en">I built two C# suites to compare Playwright and Selenium on the same scenarios in English and Canadian French.</span>
+          <span class="fr">J’ai développé deux suites en C# pour comparer Playwright et Selenium sur les mêmes scénarios en français canadien et en anglais.</span>
+        </p>
+        <div class="project-stack"><span class="tag">Playwright</span><span class="tag blue">Selenium</span><span class="tag">C# / NUnit</span></div>
+        <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Dynamics 365 Business Central">↗ GitHub</a>
+      </article>
+      <article class="project-card reveal">
+        <h4 class="project-title">SAP S/4HANA Cloud</h4>
+        <p class="project-desc">
+          <span class="en">I designed 62 test cases across 7 SAP Fiori apps, covering workflows from customer lookup to invoice reconciliation.</span>
+          <span class="fr">J’ai conçu 62 cas de test sur 7 applications SAP Fiori, de la recherche d’un client au rapprochement de ses factures.</span>
+        </p>
+        <div class="project-stack"><span class="tag">Playwright</span><span class="tag blue">TypeScript</span><span class="tag">SAP Fiori</span></div>
+        <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS" target="_blank" rel="noopener noreferrer" aria-label="GitHub · SAP S/4HANA Cloud">↗ GitHub</a>
+      </article>
+      <article class="project-card reveal">
+        <h4 class="project-title">Oracle JD Edwards</h4>
+        <p class="project-desc">
+          <span class="en">I wrote Playwright tests in TypeScript to automate user workflows in Oracle JD Edwards.</span>
+          <span class="fr">J’ai écrit des tests Playwright en TypeScript pour automatiser les parcours utilisateurs dans Oracle JD Edwards.</span>
+        </p>
+        <div class="project-stack"><span class="tag">Playwright</span><span class="tag blue">TypeScript</span></div>
+        <a class="link-btn link-btn-secondary" href="#contact"><span class="en">Discuss this project</span><span class="fr">Parler de ce projet</span> →</a>
+      </article>
+    </div>
   </div>
 
   <div class="projects-grid">
@@ -1013,7 +1059,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 <!-- ══════════════════════════════════════════════════
                  Web Radio Android
 ══════════════════════════════════════════════════ -->
-    
+
     <!-- Web Radio Android -->
     <div class="side-card reveal">
       <div class="side-card-icon">📻</div>
@@ -1043,16 +1089,107 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
            class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
       </div>
     </div>
-    
+  </div>
+</section>
+
+<!-- 06 – QA TOOLS -->
+<section id="qa-tools" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">
+      <span class="en">QA Tools</span>
+      <span class="fr">Outils QA</span>
+    </h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="side-grid">
+    <div class="side-card reveal">
+      <img class="side-card-icon" src="assets/link-vault.png" width="36" height="36" alt="">
+      <div class="side-card-type"><span class="en">Chrome extension</span><span class="fr">Extension Chrome</span></div>
+      <h3 class="side-card-title">Link Vault</h3>
+      <p class="side-card-desc">
+        <span class="en">Organize bookmarks into folders with a Chrome extension.</span>
+        <span class="fr">Organiser ses favoris dans des dossiers avec une extension Chrome.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">JavaScript</span>
+        <span class="tag blue">Chrome</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/link-vault" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Link Vault">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <img class="side-card-icon" src="assets/isobrowser.svg" width="36" height="36" alt="">
+      <div class="side-card-type"><span class="en">Multi-user testing</span><span class="fr">Tests multi-utilisateurs</span></div>
+      <h3 class="side-card-title">IsoBrowser</h3>
+      <p class="side-card-desc">
+        <span class="en">Isolate browser sessions to test multiple accounts in parallel.</span>
+        <span class="fr">Isoler les sessions du navigateur pour tester plusieurs comptes en parallèle.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">Windows</span>
+        <span class="tag blue">Batch</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/IsoBrowser-Browser-Session-Isolation-Tool-for-QA-Engineers" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · IsoBrowser">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">🧾</div>
+      <div class="side-card-type"><span class="en">Test data</span><span class="fr">Données de test</span></div>
+      <h3 class="side-card-title">QA Billing Document Generator</h3>
+      <p class="side-card-desc">
+        <span class="en">Generate synthetic invoices and receipts for testing.</span>
+        <span class="fr">Générer des factures et des reçus fictifs pour les tests.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">HTML</span>
+        <span class="tag blue">PDF</span>
+        <span class="tag blue">OCR</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/QA-Billing-Document-Generator" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · QA Billing Document Generator">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">📸</div>
+      <div class="side-card-type"><span class="en">Test documentation</span><span class="fr">Documentation des tests</span></div>
+      <h3 class="side-card-title">QA Evidence Studio</h3>
+      <p class="side-card-desc">
+        <span class="en">Collect evidence from software test runs.</span>
+        <span class="fr">Rassembler les preuves d’exécution des tests logiciels.</span>
+      </p>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/QA-Evidence-Studio." class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · QA Evidence Studio">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">🔎</div>
+      <div class="side-card-type"><span class="en">Failure analysis</span><span class="fr">Analyse des échecs</span></div>
+      <h3 class="side-card-title">Test Failure Analyzer</h3>
+      <p class="side-card-desc">
+        <span class="en">Analyze failed tests to help diagnose problems.</span>
+        <span class="fr">Analyser les échecs de tests pour faciliter le diagnostic.</span>
+      </p>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/Test-Failure-Analyzer" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Test Failure Analyzer">↗ GitHub</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     06 – TRAILHEAD
+     07 – TRAILHEAD
 ══════════════════════════════════════════════════ -->
 <section id="trailhead" class="section">
   <div class="section-header reveal">
-    <span class="section-num">06</span>
+    <span class="section-num">07</span>
     <h2 class="section-title">
       <span class="en">Certifications &amp; Learning</span>
       <span class="fr">Certifications &amp; Formation</span>
@@ -1147,11 +1284,11 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     07 – ARTICLES (CHARGEMENT DYNAMIQUE)
+     08 – ARTICLES (CHARGEMENT DYNAMIQUE)
 ══════════════════════════════════════════════════ -->
 <section id="articles" class="section">
   <div class="section-header reveal">
-    <span class="section-num">07</span>
+    <span class="section-num">08</span>
     <h2 class="section-title">
       <span class="en">Articles</span>
       <span class="fr">Articles</span>
@@ -1175,11 +1312,11 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     08 – CONTACT
+     09 – CONTACT
 ══════════════════════════════════════════════════ -->
 <section id="contact" class="section">
   <div class="section-header reveal">
-    <span class="section-num">08</span>
+    <span class="section-num">09</span>
     <h2 class="section-title">Contact</h2>
     <div class="section-line"></div>
   </div>
@@ -1198,7 +1335,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
         <span class="en">✉ Send an Email</span><span class="fr">✉ Envoyer un e-mail</span>
       </a>
       <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
-      <a href="https://www.linkedin.com/in/hocine-benbara" class="btn-outline" target="_blank">↗ LinkedIn</a>
+      <a href="https://www.linkedin.com/in/hocine-benbara-949aa5269/" class="btn-outline" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
     </div>
   </div>
 </section>
