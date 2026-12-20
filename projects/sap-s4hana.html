@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAP S/4HANA Cloud · Playwright — Hocine Benbara</title>
+<meta name="description" content="Explore 62 SAP S/4HANA Cloud test cases by Hocine Benbara, with Playwright recordings and reports across seven SAP Fiori applications.">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+main{position:relative;max-width:1120px;margin:auto;padding:7rem 5% 4rem;font:14px/1.7 'JetBrains Mono',monospace}
+h1,h2,strong{font-family:Syne,sans-serif;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h2{font-size:1.5rem;margin:12px 0 18px}
+p{max-width:80ch;margin:14px 0}
+main a{color:var(--accent);text-underline-offset:4px}
+[data-theme=light] main a,[data-theme=light] .kicker{color:#006944}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats,.pair{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.stats{grid-template-columns:repeat(4,1fr);margin:32px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.stats .box{font-size:12px}
+strong{display:block;font-size:clamp(24px,3vw,36px);margin-bottom:6px}
+button,select{cursor:pointer}
+output{text-align:right}
+.note{font-size:12px;opacity:.85}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080c10;border-radius:6px;margin:14px 0}
+figure a{font-size:12px}
+main .link-btn{font-size:12px;padding:10px 14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stats,.pair{gap:10px}main{padding-top:6rem}}
+.app{display:grid;grid-template-columns: minmax(0, 2fr) 1fr 3ch;align-items:center;gap:12px;text-decoration:none;font-size:13px;padding:9px 0;border-bottom:1px solid var(--border)}
+.app:hover,.app:focus-visible{text-decoration:underline}
+.app i{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.app b{display:block;height:100%;background:var(--accent)}
+.app:nth-of-type(even) b{background:var(--accent2)}
+</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="../#erp-projects">// hocine.benbara</a>
+<div class="nav-controls"><button class="ctrl-btn" id="language">FR</button><button class="ctrl-btn" id="theme" aria-label="Theme">☀</button></div></nav>
+<main>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+
+<div class="kicker" style="margin-top:32px">SAP Fiori · Playwright · TypeScript</div>
+<h1>SAP S/4HANA Cloud</h1>
+<p><span class="en">I automated read-only workflows across seven SAP Fiori apps. To check an invoice, for example, my test reads its sold-to party, opens the customer list and verifies that the ID and name match.</span><span class="fr">J’ai automatisé des parcours de consultation dans sept applications SAP Fiori. Pour contrôler une facture, mon test relève le donneur d’ordre, ouvre la liste des clients et vérifie la correspondance de l’identifiant et du nom.</span></p>
+<div class="flex"><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">Chromium</span><span class="tag">Page Object Model</span><span class="tag">SAP Fiori</span></div>
+<div class="stats"><div class="box"><strong>7</strong><span class="en">Fiori apps</span><span class="fr">Applications Fiori</span></div>
+<div class="box"><strong>62/62</strong><span class="en">Latest results passed</span><span class="fr">Derniers résultats réussis</span></div>
+<div class="box"><strong>53</strong><span class="en">Recordings</span><span class="fr">Vidéos</span></div>
+<div class="box"><strong>53</strong><span class="en">Screenshots</span><span class="fr">Captures</span></div></div>
+<div class="flex">
+<a class="link-btn link-btn-primary" href="https://hocine.ca/SAP-S4HANA-Playwright-TS/">↗ <span class="en">Interactive report</span><span class="fr">Rapport interactif</span></a>
+<a class="link-btn link-btn-secondary" href="#demo">▷ <span class="en">Watch the tests</span><span class="fr">Voir les tests</span></a>
+<a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS">↗ GitHub</a>
+<a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/docs/SAP-Plan-62-tests.xlsx">↗ <span class="en">Test plan</span><span class="fr">Plan de tests</span></a>
+</div>
+<div class="box" style="margin:32px 0">
+<div class="kicker"><span class="en">December 14, 2026</span><span class="fr">14 décembre 2026</span></div>
+<h2><span class="en">50 business scenarios by application</span><span class="fr">50 scénarios métier par application</span></h2>
+<p class="note"><span class="en">Select an app to open its Playwright tests on GitHub.</span><span class="fr">Sélectionnez une application pour ouvrir ses tests Playwright sur GitHub.</span></p>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/customers.spec.ts"><span>Display Customer List ↗</span><i><b style="width:100%"></b></i>12</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/suppliers.spec.ts"><span>Display Supplier List ↗</span><i><b style="width:58.33%"></b></i>7</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/products.spec.ts"><span>Product List ↗</span><i><b style="width:58.33%"></b></i>7</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/stocks.spec.ts"><span>Stock Multiple Materials ↗</span><i><b style="width:33.33%"></b></i>4</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/salesOrders.spec.ts"><span>List Sales Orders ↗</span><i><b style="width:58.33%"></b></i>7</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/purchaseOrders.spec.ts"><span>Manage Purchase Orders ↗</span><i><b style="width:50%"></b></i>6</a>
+<a class="app" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS/blob/main/tests/billing.spec.ts"><span>Manage Billing Documents ↗</span><i><b style="width:58.33%"></b></i>7</a>
+<p><span class="en">Two sign-in and sign-out tests and ten framework checks complete the suite. I check session isolation, filter cleanup and evidence retention after failures. TC058 includes a manual video review.</span><span class="fr">Deux tests de connexion et de déconnexion et dix contrôles techniques complètent la suite. Je vérifie l’isolation des sessions, le nettoyage des filtres et la conservation des preuves après échec. TC058 inclut une revue manuelle de la vidéo.</span></p>
+<p class="note"><span class="en">The report combines the latest result for each case across runs. Nine framework checks have an HTML report only.</span><span class="fr">Le rapport regroupe le dernier résultat de chaque cas sur plusieurs exécutions. Neuf contrôles techniques disposent uniquement d’un rapport HTML.</span></p>
+</div>
+<div id="demo" style="scroll-margin-top:90px">
+<div class="kicker">SAP Fiori · Chromium</div>
+<h2><span class="en">From customer lookup to invoice verification</span><span class="fr">De la recherche client au contrôle de facture</span></h2>
+<div class="pair">
+<figure class="box"><figcaption>TC001 · <span class="en">Customer list</span><span class="fr">Liste des clients</span></figcaption>
+<video controls playsinline preload="none" aria-label="SAP TC001" poster="https://hocine.ca/SAP-S4HANA-Playwright-TS/Screenshots/TC001_Display_the_customer_list_2026-12-14_22-26-54-808_4c86c8cf-de1c-45c1-975d-a4f029bdc1ff_passed.png" src="https://hocine.ca/SAP-S4HANA-Playwright-TS/Videos/TC001_Display_the_customer_list_2026-12-14_22-26-54-808_4c86c8cf-de1c-45c1-975d-a4f029bdc1ff.webm"></video>
+<a href="https://hocine.ca/SAP-S4HANA-Playwright-TS/Reports/TC001_Display_the_customer_list_20261214_222802_131a45.html"><span class="en">Case report</span><span class="fr">Rapport du cas</span> ↗</a></figure>
+<figure class="box"><figcaption>TC049 · <span class="en">Invoice matching</span><span class="fr">Rapprochement de facture</span></figcaption>
+<video controls playsinline preload="none" aria-label="SAP TC049" poster="https://hocine.ca/SAP-S4HANA-Playwright-TS/Screenshots/TC049_Match_the_invoice_customer_to_the_customer_list_2026-12-14_22-26-54-808_4c86c8cf-de1c-45c1-975d-a4f029bdc1ff_passed.png" src="https://hocine.ca/SAP-S4HANA-Playwright-TS/Videos/TC049_Match_the_invoice_customer_to_the_customer_list_2026-12-14_22-26-54-808_4c86c8cf-de1c-45c1-975d-a4f029bdc1ff.webm"></video>
+<a href="https://hocine.ca/SAP-S4HANA-Playwright-TS/Reports/TC049_Match_the_invoice_customer_to_the_customer_list_20261214_222750_2fa369.html"><span class="en">Case report</span><span class="fr">Rapport du cas</span> ↗</a></figure>
+</div></div>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+</main>
+<script>
+const root=document.documentElement;
+const get=id=>document.getElementById(id);
+function display(lang,theme){
+  root.lang=root.dataset.lang=lang;
+  root.dataset.theme=theme;
+  get('language').textContent=lang==='en'?'FR':'EN';
+  get('theme').textContent=theme==='dark'?'☀':'☾';
+  get('theme').ariaLabel=lang==='en'?'Switch theme':'Changer de thème';
+
+}
+function change(lang,theme){
+  display(lang,theme);
+  localStorage.setItem('lang',lang);
+  localStorage.setItem('theme',theme);
+}
+get('language').onclick=()=>change(root.lang==='en'?'fr':'en',root.dataset.theme);
+get('theme').onclick=()=>change(root.lang,root.dataset.theme==='dark'?'light':'dark');
+
+display(localStorage.getItem('lang')||'en',localStorage.getItem('theme')||'dark');
+</script>
+</body></html>
