@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Central · Playwright vs Selenium — Hocine Benbara</title>
+<meta name="description" content="Hocine Benbara compares Playwright and Selenium on 62 Dynamics 365 Business Central workflows. Explore the C# implementation, test reports and recordings.">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+main{position:relative;max-width:1120px;margin:auto;padding:7rem 5% 4rem;font:14px/1.7 'JetBrains Mono',monospace}
+h1,h2,strong{font-family:Syne,sans-serif;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h2{font-size:1.5rem;margin:12px 0 18px}
+p{max-width:80ch;margin:14px 0}
+main a{color:var(--accent);text-underline-offset:4px}
+[data-theme=light] main a,[data-theme=light] .kicker{color:#006944}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats,.pair{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.stats{grid-template-columns:repeat(4,1fr);margin:32px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.stats .box{font-size:12px}
+strong{display:block;font-size:clamp(24px,3vw,36px);margin-bottom:6px}
+button,select{cursor:pointer}
+select{background:var(--surface2);color:var(--text);font:inherit;border:1px solid var(--border);border-radius:6px;padding:8px;max-width:100%}
+.row{display:grid;grid-template-columns:11ch 1fr 11ch;align-items:center;gap:12px;margin:18px 0;font-size:clamp(11px,1.8vw,14px)}
+.track{background:var(--surface2);border-radius:5px;overflow:hidden}
+.bar{height:16px;background:var(--accent);transition:width .3s}
+#se{background:var(--accent2)}
+output{text-align:right}
+.note{font-size:12px;opacity:.85}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080c10;border-radius:6px;margin:14px 0}
+figure a{font-size:12px}
+main .link-btn{font-size:12px;padding:10px 14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stats,.pair{gap:10px}main{padding-top:6rem}}
+</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="../#erp-projects">// hocine.benbara</a>
+<div class="nav-controls"><button class="ctrl-btn" id="language">FR</button><button class="ctrl-btn" id="theme" aria-label="Theme">☀</button></div></nav>
+<main>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+<div class="kicker" style="margin-top:32px">Microsoft Dynamics 365 · Business Central</div>
+<h1>Playwright vs Selenium</h1>
+<p><span class="en">I built two C# suites to compare how Playwright and Selenium handle the same 62 business scenarios in Chrome. The tests follow orders from customer selection to shipment and invoice verification. Both suites support English and Canadian French.</span><span class="fr">J’ai développé deux suites C# pour comparer Playwright et Selenium sur les mêmes 62 scénarios métier dans Chrome. Les tests suivent les commandes du choix du client à la vérification des expéditions et des factures. Les deux suites prennent en charge le français canadien et l’anglais.</span></p>
+<div class="flex"><span class="tag">C#</span><span class="tag">.NET 9</span><span class="tag">NUnit</span><span class="tag">Page Object Model</span><span class="tag">GitHub Pages</span></div>
+<div class="stats"><div class="box"><strong>62</strong><span class="en">Shared scenarios</span><span class="fr">Scénarios communs</span></div>
+<div class="box"><strong>124/124</strong><span class="en">Passed after retries</span><span class="fr">Réussis après reprises</span></div>
+<div class="box"><strong>124</strong><span class="en">Recordings</span><span class="fr">Vidéos</span></div>
+<div class="box"><strong>161</strong><span class="en">Screenshots</span><span class="fr">Captures</span></div></div>
+<div class="flex">
+<a class="link-btn link-btn-primary" href="/D365-Business-Central-Playwright-vs-Selenium/">↗ <span class="en">Interactive report</span><span class="fr">Comparatif interactif</span></a>
+<a class="link-btn link-btn-secondary" href="#demo">▷ <span class="en">Watch both runs</span><span class="fr">Voir les deux vidéos</span></a>
+<a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium/">↗ GitHub</a>
+</div>
+<div class="box" style="margin:32px 0">
+<div class="kicker">Chrome · <span class="en">December 19–20, 2026</span><span class="fr">19 et 20 décembre 2026</span></div>
+<h2><span class="en">How long did the tests take?</span><span class="fr">Combien de temps ont pris les tests ?</span></h2>
+<label for="metric"><span class="en">Compare</span><span class="fr">Comparer</span></label>
+<select id="metric"><option>Total</option><option>TC008</option><option>62</option></select>
+<div aria-live="polite">
+<div class="row">Playwright<div class="track"><div class="bar" id="pw"></div></div><output id="pwVal"></output></div>
+<div class="row">Selenium<div class="track"><div class="bar" id="se"></div></div><output id="seVal"></output></div>
+</div>
+<p><span class="en">Playwright finished first in 39 scenarios and Selenium in 23. Both suites used the same reference data.</span><span class="fr">Playwright a été plus rapide sur 39 scénarios et Selenium sur 23. Les deux suites ont utilisé les mêmes données de référence.</span></p>
+<p class="note"><span class="en">A network interruption required retries. Each scenario has one final measurement per tool, recorded at different times. These timings describe this run only.</span><span class="fr">La campagne a repris après une interruption réseau. Chaque scénario compte une mesure finale par outil, à des heures différentes. Ces durées sont indicatives pour cette campagne.</span></p>
+</div>
+<div id="demo" style="scroll-margin-top:90px">
+<div class="kicker">TC008 · <span class="en">Sales orders</span><span class="fr">Commandes vente</span></div>
+<h2><span class="en">Adding a line to a sales order</span><span class="fr">Ajouter une ligne à une commande vente</span></h2>
+<p><span class="en">Both tests create an order, add an item and reopen the order to verify the saved line. I used a unique reference to find and delete each temporary order after the test.</span><span class="fr">Les deux tests créent une commande, ajoutent un article et rouvrent la commande pour vérifier la ligne enregistrée. J’ai utilisé une référence unique pour retrouver et supprimer chaque commande temporaire après le test.</span></p>
+<div class="pair">
+<figure class="box"><figcaption>Playwright · TC008</figcaption>
+<video controls playsinline preload="none" aria-label="Playwright TC008" poster="/D365-Business-Central-Playwright-vs-Selenium/Playwright/Screenshots/TC008_Add_Sales_Order_Line_20261220_032042_7c2c51/order_verified.png" src="/D365-Business-Central-Playwright-vs-Selenium/Playwright/Videos/TC008_Add_Sales_Order_Line_20261220_032042_7c2c51_1.webm"></video>
+<a href="/D365-Business-Central-Playwright-vs-Selenium/Playwright/"><span class="en">All 62 Playwright results</span><span class="fr">Les 62 résultats Playwright</span> ↗</a></figure>
+<figure class="box"><figcaption>Selenium · TC008</figcaption>
+<video controls playsinline preload="none" aria-label="Selenium TC008" poster="/D365-Business-Central-Playwright-vs-Selenium/Selenium/Screenshots/TC008_Add_Sales_Order_Line_20261220_142817_ff15b4/order_verified.png" src="/D365-Business-Central-Playwright-vs-Selenium/Selenium/Videos/TC008_Add_Sales_Order_Line_20261220_142817_ff15b4.mp4"></video>
+<a href="/D365-Business-Central-Playwright-vs-Selenium/Selenium/"><span class="en">All 62 Selenium results</span><span class="fr">Les 62 résultats Selenium</span> ↗</a></figure>
+</div></div>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+</main>
+<script>
+const root=document.documentElement;
+const get=id=>document.getElementById(id);
+const metric=get('metric');
+function chart(){
+  const fr=root.lang==='fr';
+  const labels=fr?['Durée cumulée','TC008 · Durée','Cas les plus rapides']:['Total time','TC008 · Time','Faster finishes'];
+  labels.forEach((v,i)=>metric.options[i].text=v);
+  const index=metric.selectedIndex;
+  const values=[[1707.18,1829.042],[43.603,61.471],[39,23]][index];
+  ['pw','se'].forEach((key,i)=>{
+    const value=values[i];
+    get(key).style.width=value/(index===2?62:Math.max(...values))*100+'%';
+    get(key+'Val').value=index===0?Math.floor(value/60)+' min '+Math.round(value%60)+' s':
+      index===1?value.toLocaleString(root.lang,{maximumFractionDigits:2})+' s':value+' / 62';
+  });
+}
+function display(lang,theme){
+  root.lang=root.dataset.lang=lang;
+  root.dataset.theme=theme;
+  get('language').textContent=lang==='en'?'FR':'EN';
+  get('theme').textContent=theme==='dark'?'☀':'☾';
+  get('theme').ariaLabel=lang==='en'?'Switch theme':'Changer de thème';
+  chart();
+}
+function change(lang,theme){
+  display(lang,theme);
+  localStorage.setItem('lang',lang);
+  localStorage.setItem('theme',theme);
+}
+get('language').onclick=()=>change(root.lang==='en'?'fr':'en',root.dataset.theme);
+get('theme').onclick=()=>change(root.lang,root.dataset.theme==='dark'?'light':'dark');
+metric.onchange=chart;
+display(localStorage.getItem('lang')||'en',localStorage.getItem('theme')||'dark');
+</script>
+</body></html>
