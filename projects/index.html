@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projets QA de Hocine Benbara – Frameworks Playwright, FlaUI, Selenium et tests API.">
+  <meta name="description" content="Projets QA de Hocine Benbara – Automatisation ERP, web, desktop et API avec Playwright, Selenium, FlaUI et k6.">
   <meta name="author" content="Hocine Benbara">
   <title>QA Projects – Hocine Benbara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,6 +89,22 @@
       .proj-card.featured { flex-direction: column; }
       .proj-card.featured .proj-card-visual { width: 100%; }
     }
+    .group-title { margin-bottom: 1.25rem; font-size: clamp(1.2rem,3vw,1.6rem); }
+    .proj-card { position: relative; min-width: 0; }
+    .proj-card-body { min-width: 0; overflow-wrap: anywhere; }
+    .proj-card .link-btn-primary::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    .proj-card .link-btn-secondary { position: relative; z-index: 3; }
+    .proj-card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .proj-visual-code { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+    .proj-card-visual:has(.proj-visual-code) { background: #161b22; color: #e6edf3; }
+    .proj-visual-code { color: #d3dce6; }
+    [data-theme="light"] .proj-card-type, [data-theme="light"] .page-eyebrow { color: #006944; }
+    @media(max-width:700px){
+      nav { padding: .75rem 1rem; }
+      .nav-back { order: 3; width: 100%; }
+      .page-wrapper { padding-top: 7.5rem; }
+      .proj-card-body, .proj-card-visual { padding: 1.2rem; }
+    }
   </style>
   <link rel="stylesheet" href="../css/scroll-top.css">
   <script defer src="../js/scroll-top.js"></script>
@@ -105,7 +121,7 @@
 </nav>
 
 <div class="page-wrapper">
-  <header class="page-header reveal">
+  <header class="page-header">
     <div class="page-eyebrow">
       <span class="en">Portfolio</span><span class="fr">Portfolio</span>
     </div>
@@ -114,17 +130,74 @@
       <span class="fr">Projets QA</span>
     </h1>
     <p class="page-subtitle">
-      <span class="en">Production-grade automation frameworks and test suites — web, desktop and API.</span>
-      <span class="fr">Frameworks d'automatisation et suites de tests prêts pour la production — web, desktop et API.</span>
+      <span class="en">Explore my ERP, web, desktop and API test automation projects.</span>
+      <span class="fr">Découvrez mes projets d’automatisation des tests ERP, web, desktop et API.</span>
     </p>
   </header>
 
   <div class="page-divider"></div>
 
+  <h2 class="group-title"><span class="en">ERP test automation</span><span class="fr">Automatisation des tests ERP</span></h2>
+  <div class="projects-list">
+    <article class="proj-card">
+      <div class="proj-card-body">
+        <div class="proj-card-type">ERP · 01</div>
+        <h3 class="proj-card-title">Microsoft Dynamics 365 Business Central</h3>
+        <p class="proj-card-desc"><span class="en">I built two C# suites to compare Playwright and Selenium on the same scenarios in English and Canadian French.</span>
+          <span class="fr">J’ai développé deux suites en C# pour comparer Playwright et Selenium sur les mêmes scénarios en français canadien et en anglais.</span></p>
+        <div class="proj-card-stack"><span class="tag">Playwright</span><span class="tag blue">Selenium</span><span class="tag">C# / NUnit</span></div>
+        <div class="proj-card-links">
+          <a class="link-btn link-btn-primary" href="business-central.html"><span class="en">→ View details</span><span class="fr">→ Voir le détail</span></a>
+          <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/D365-Business-Central-Playwright-vs-Selenium" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Microsoft Dynamics 365 Business Central">↗ GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj-card">
+      <div class="proj-card-body">
+        <div class="proj-card-type">ERP · 02</div>
+        <h3 class="proj-card-title">SAP S/4HANA Cloud</h3>
+        <p class="proj-card-desc"><span class="en">I designed 62 test cases across 7 SAP Fiori apps, covering workflows from customer lookup to invoice reconciliation.</span>
+          <span class="fr">J’ai conçu 62 cas de test sur 7 applications SAP Fiori, de la recherche d’un client au rapprochement de ses factures.</span></p>
+        <div class="proj-card-stack"><span class="tag">Playwright</span><span class="tag blue">TypeScript</span><span class="tag">SAP Fiori</span></div>
+        <div class="proj-card-links">
+          <a class="link-btn link-btn-primary" href="sap-s4hana.html"><span class="en">→ View details</span><span class="fr">→ Voir le détail</span></a>
+          <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/SAP-S4HANA-Playwright-TS" target="_blank" rel="noopener noreferrer" aria-label="GitHub · SAP S/4HANA Cloud">↗ GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj-card">
+      <div class="proj-card-body">
+        <div class="proj-card-type">ERP · 03</div>
+        <h3 class="proj-card-title">Oracle JD Edwards</h3>
+        <p class="proj-card-desc"><span class="en">I wrote Playwright tests in TypeScript to automate user workflows in Oracle JD Edwards.</span>
+          <span class="fr">J’ai écrit des tests Playwright en TypeScript pour automatiser les parcours utilisateurs dans Oracle JD Edwards.</span></p>
+        <div class="proj-card-stack"><span class="tag">Playwright</span><span class="tag blue">TypeScript</span></div>
+        <div class="proj-card-links">
+          <a class="link-btn link-btn-primary" href="jd-edwards.html"><span class="en">→ View details</span><span class="fr">→ Voir le détail</span></a>
+          <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/JD-Edwards-Playwright-TS" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Oracle JD Edwards">↗ GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj-card">
+      <div class="proj-card-body">
+        <div class="proj-card-type">ERP · 04</div>
+        <h3 class="proj-card-title">Odoo 19 · Performance Lab</h3>
+        <p class="proj-card-desc"><span class="en">I automated 15 business scenarios and measured how two Odoo workers affected response times, throughput and memory use.</span><span class="fr">J’ai automatisé 15 scénarios métier et mesuré l’effet de deux workers Odoo sur la latence, le débit et la mémoire.</span></p>
+        <div class="proj-card-stack"><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">k6</span><span class="tag">Grafana</span></div>
+        <div class="proj-card-links">
+          <a class="link-btn link-btn-primary" href="odoo.html"><span class="en">→ View details</span><span class="fr">→ Voir le détail</span></a>
+          <a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/Odoo-Performance-Lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Odoo 19 · Performance Lab">↗ GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="page-divider"></div>
+  <h2 class="group-title">Web · Desktop · API</h2>
   <div class="projects-list">
 
     <!-- ── PLAYWRIGHT – FEATURED ── -->
-    <a href="playwright-framework.html" class="proj-card featured reveal">
+    <article class="proj-card featured">
       <div class="proj-card-visual">
         <div class="proj-visual-code">
 <span style="color:#f97583">import</span> { test <span style="color:#f97583">as</span> base } <span style="color:#f97583">from</span> <span style="color:#9ecbff">'@playwright/test'</span>;
@@ -163,14 +236,14 @@
           <span class="tag amber">Zephyr Scale</span><span class="tag amber">GitHub Actions</span>
         </div>
         <div class="proj-card-links">
-          <span class="link-btn link-btn-primary"><span class="en">→ View Details</span><span class="fr">→ Voir le détail</span></span>
-          <a href="https://github.com/hocinebenbara" class="link-btn link-btn-secondary" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
+          <a href="playwright-framework.html" class="link-btn link-btn-primary"><span class="en">→ View Details</span><span class="fr">→ Voir le détail</span></a>
+          <a href="https://github.com/hocinebenbara" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer">↗ <span class="en">GitHub profile</span><span class="fr">Profil GitHub</span></a>
         </div>
       </div>
-    </a>
+    </article>
 
     <!-- ── FLAUI ── -->
-    <a href="flaui-wpf-automation.html" class="proj-card reveal">
+    <article class="proj-card">
       <div class="proj-card-visual">
         <div class="proj-visual-icon">🖥️</div>
       </div>
@@ -192,14 +265,14 @@
           <span class="tag">.NET 8</span>
         </div>
         <div class="proj-card-links">
-          <span class="link-btn link-btn-primary"><span class="en">→ View Details</span><span class="fr">→ Voir le détail</span></span>
-          <a href="https://github.com/hocinebenbara" class="link-btn link-btn-secondary" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
+          <a href="flaui-wpf-automation.html" class="link-btn link-btn-primary"><span class="en">→ View Details</span><span class="fr">→ Voir le détail</span></a>
+          <a href="https://github.com/hocinebenbara" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer">↗ <span class="en">GitHub profile</span><span class="fr">Profil GitHub</span></a>
         </div>
       </div>
-    </a>
+    </article>
 
     <!-- ── API REST ── -->
-    <a href="../articles/api-testing-playwright.html" class="proj-card reveal">
+    <article class="proj-card">
       <div class="proj-card-visual">
         <div class="proj-visual-icon">🔌</div>
       </div>
@@ -220,10 +293,10 @@
           <span class="tag blue">CRUD</span><span class="tag amber">Zephyr</span>
         </div>
         <div class="proj-card-links">
-          <span class="link-btn link-btn-primary"><span class="en">→ Read Article</span><span class="fr">→ Lire l'article</span></span>
+          <a href="../articles/api-testing-playwright.html" class="link-btn link-btn-primary"><span class="en">→ Read Article</span><span class="fr">→ Lire l'article</span></a>
         </div>
       </div>
-    </a>
+    </article>
 
   </div>
 </div>
@@ -233,8 +306,6 @@
   document.addEventListener('DOMContentLoaded',function(){var t=document.documentElement.getAttribute('data-theme');var l=document.documentElement.getAttribute('data-lang');document.getElementById('themeBtn').textContent=t==='dark'?'☀':'🌙';document.getElementById('langBtn').textContent=l==='en'?'FR':'EN';});
   function toggleTheme(){var html=document.documentElement;var isDark=html.getAttribute('data-theme')==='dark';var next=isDark?'light':'dark';html.setAttribute('data-theme',next);document.getElementById('themeBtn').textContent=isDark?'🌙':'☀';localStorage.setItem('theme',next);}
   function toggleLang(){var html=document.documentElement;var isEN=html.getAttribute('data-lang')==='en';var next=isEN?'fr':'en';html.setAttribute('data-lang',next);html.setAttribute('lang',next);document.getElementById('langBtn').textContent=isEN?'EN':'FR';localStorage.setItem('lang',next);}
-  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.08});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
 </script>
 </body>
 </html>
