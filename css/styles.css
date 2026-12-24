@@ -172,6 +172,8 @@ nav {
   [data-theme="light"] .erp-platforms > span:first-child { --highlight: #1d55c4; }
   [data-theme="light"] .erp-platforms > span:nth-child(2) { --highlight: #007451; }
   [data-theme="light"] .erp-platforms > span:nth-child(3) { --highlight: #984900; }
+  .erp-platforms > span:nth-child(4) { --highlight: #e1a6ed; --sweep: sweep-odoo; }
+  [data-theme="light"] .erp-platforms > span:nth-child(4) { --highlight: #78387f; }
   @supports (background-clip: text) {
     .erp-platforms span span {
       background: linear-gradient(90deg, transparent, var(--highlight) 35% 65%, transparent)
@@ -191,6 +193,10 @@ nav {
 @keyframes sweep-sap {
   0%, 41% { background-position-x: -6em; }
   72%, 100% { background-position-x: calc(100% + 6em); }
+}
+@keyframes sweep-odoo {
+  0%, 77% { background-position-x: -6em; }
+  100% { background-position-x: calc(100% + 6em); }
 }
 @keyframes sweep-oracle {
   0%, 58% { background-position-x: -6em; }
@@ -747,4 +753,8 @@ footer span { color: var(--accent); }
   .th-stats { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
   .th-stat-group { gap: 1.5rem; }
   .guide-footer { flex-direction: column; align-items: flex-start; }
+}
+
+@media (min-width: 769px) {
+  .erp-projects .side-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
