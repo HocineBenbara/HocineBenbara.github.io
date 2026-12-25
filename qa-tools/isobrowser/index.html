@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IsoBrowser · Hocine Benbara</title>
+<meta name="description" content="IsoBrowser for Windows · See how to use separate browser profiles to test multiple accounts.">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+main{position:relative;max-width:1120px;margin:auto;padding:7rem 5% 4rem;font:14px/1.7 'JetBrains Mono',monospace}
+h1,h2,strong{font-family:Syne,sans-serif;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h2{font-size:1.5rem;margin:12px 0 18px}
+p{max-width:80ch;margin:14px 0}
+main a{color:var(--accent);text-underline-offset:4px}
+[data-theme=light] main a,[data-theme=light] .kicker{color:#006944}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats,.pair{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.stats{grid-template-columns:repeat(4,1fr);margin:32px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.stats .box{font-size:12px}
+strong{display:block;font-size:clamp(24px,3vw,36px);margin-bottom:6px}
+button{cursor:pointer}
+section{margin:36px 0}.note{font-size:12px;opacity:.85}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080c10;border-radius:6px;margin:14px 0}
+[data-theme=light] main .tag{color:#006944}
+main .link-btn{font-size:12px;padding:10px 14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stats,.pair{gap:10px}main{padding-top:6rem}}
+figure{margin:0}.box{min-width:0}#demo{scroll-margin-top:6rem}.stats strong{color:var(--accent)}[data-theme=light] .stats strong{color:#006944}main .link-btn-primary{color:#071d18;background:var(--accent)}main .link-btn-primary:hover{filter:brightness(1.12)}main .link-btn{overflow-wrap:anywhere}main{overflow-wrap:break-word}
+video{object-fit:contain;aspect-ratio:1904/1018}.preview{width:112px;float:right;margin:0 0 14px 20px;border-radius:9px}@media(max-width:560px){.preview{display:none}}main .link-btn{white-space:normal}main .flex{row-gap:12px}</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="../../#qa-tools">// hocine.benbara</a>
+<div class="nav-controls"><button class="ctrl-btn" id="language">FR</button><button class="ctrl-btn" id="theme" aria-label="Theme">☀</button></div></nav>
+<main>
+<a href="../../#qa-tools">← <span class="en">Back to QA tools</span><span class="fr">Retour aux outils QA</span></a>
+
+
+<div class="kicker" style="margin-top:32px">Windows 10 / 11 · PowerShell 5.1</div>
+<h1>IsoBrowser</h1>
+<p><span class="fr">Testez deux comptes côte à côte dans Chrome, Edge ou Firefox. Chaque session utilise un profil temporaire distinct, avec ses propres cookies et son propre historique.</span><span class="en">Test two accounts side by side in Chrome, Edge or Firefox. Each session uses a separate temporary profile with its own cookies and history.</span></p>
+<video controls playsinline preload="none" poster="poster.jpg" src="demo.mp4" aria-label="IsoBrowser"></video>
+<div class="flex">
+<a class="link-btn link-btn-primary" href="https://github.com/HocineBenbara/IsoBrowser-Browser-Session-Isolation-Tool-for-QA-Engineers/archive/refs/heads/main.zip"><span class="fr">↓ Télécharger pour Windows (ZIP)</span><span class="en">↓ Download for Windows (ZIP)</span></a>
+<a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/IsoBrowser-Browser-Session-Isolation-Tool-for-QA-Engineers/blob/main/IsoBrowser.cmd"><span class="fr">Consulter le script</span><span class="en">Review the script</span> ↗</a>
+<a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/IsoBrowser-Browser-Session-Isolation-Tool-for-QA-Engineers">GitHub ↗</a>
+</div>
+<section class="box">
+<img class="preview" src="preview.png" alt="IsoBrowser">
+<h2><span class="fr">Lancer une session sous Windows</span><span class="en">Start a session on Windows</span></h2>
+<p><span class="fr">Extrayez le ZIP, vérifiez le script puis ouvrez <code>IsoBrowser.cmd</code>. Choisissez le navigateur, saisissez l’adresse du site de test et cliquez sur <b>Open session</b>.</span><span class="en">Extract the ZIP, review the script, then open <code>IsoBrowser.cmd</code>. Choose a browser, enter the test site address and click <b>Open session</b>.</span></p>
+<p class="note"><span class="fr">Cette page présente la démo. L’outil s’exécute sur votre PC et sépare les profils du navigateur. Il ne protège pas contre les sites malveillants.</span><span class="en">This page shows the demo. The tool runs on your PC and separates browser profiles. It does not protect against malicious websites.</span></p>
+</section>
+<a href="../../#qa-tools">← <span class="en">Back to QA tools</span><span class="fr">Retour aux outils QA</span></a>
+</main>
+<script>
+const root=document.documentElement;
+const get=id=>document.getElementById(id);
+function display(lang,theme){
+  root.lang=root.dataset.lang=lang;
+  root.dataset.theme=theme;
+  get('language').textContent=lang==='en'?'FR':'EN';
+  get('theme').textContent=theme==='dark'?'☀':'☾';
+  get('theme').ariaLabel=lang==='en'?'Switch theme':'Changer de thème';
+
+}
+function change(lang,theme){
+  display(lang,theme);
+  localStorage.setItem('lang',lang);
+  localStorage.setItem('theme',theme);
+}
+get('language').onclick=()=>change(root.lang==='en'?'fr':'en',root.dataset.theme);
+get('theme').onclick=()=>change(root.lang,root.dataset.theme==='dark'?'light':'dark');
+
+display(localStorage.getItem('lang')||'en',localStorage.getItem('theme')||'dark');
+</script>
+</body></html>

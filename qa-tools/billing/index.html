@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice &amp; Receipt Generator — QA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+  :root{
+    --bg:#f2f3f5; --card:#fff; --border:#e1e3e8;
+    --text:#22252a; --text-dim:#6b7075; --accent:#3a4250;
+    --primary:#2b6cb0; --error:#c53030;
+  }
+  .invoice-item-grid{display:grid;grid-template-columns:minmax(100px,2fr) minmax(55px,.7fr) minmax(85px,1fr) minmax(75px,1fr) 32px;gap:8px;align-items:center;margin-bottom:8px;}
+  .invoice-item-grid button{cursor:pointer;border:1px solid var(--border);border-radius:5px;padding:8px;color:var(--error);background:#fff;}
+  @media(max-width:600px){.invoice-item-grid{grid-template-columns:minmax(65px,1.5fr) 48px 68px 65px 25px;gap:3px;font-size:11px;}.invoice-item-grid input{padding:5px!important;}}
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);}
+  .mode-switch{display:flex;gap:6px;padding:14px 20px 0;max-width:900px;margin:0 auto;}
+  .mode-tab{
+    flex:1;padding:12px;border:1px solid var(--border);background:#e9eaee;color:var(--text-dim);
+    font-weight:600;font-size:14px;border-radius:8px 8px 0 0;cursor:pointer;
+  }
+  .mode-tab.active{background:var(--card);color:var(--text);border-bottom-color:var(--card);}
+  #invoicePanel{
+    max-width:900px;margin:0 auto 40px;background:var(--card);border:1px solid var(--border);
+    border-radius:0 8px 8px 8px;padding:28px 32px 36px;
+  }
+  h1{font-size:20px;margin:0 0 4px;}
+  .subtitle{font-size:12.5px;color:var(--text-dim);margin:0 0 22px;}
+  .field{flex:1;margin-bottom:14px;}
+  .field-row{display:flex;gap:16px;}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--accent);margin-bottom:5px;}
+  input[type=text],input[type=number]{
+    width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:13.5px;background:#fafbfc;
+  }
+  input[aria-invalid=true]{border-color:var(--error);background:#fff5f5;}
+  .error{display:none;font-size:11.5px;color:var(--error);margin-top:4px;}
+  input[aria-invalid=true] + .error{display:block;}
+  input[type=color]{width:100%;height:38px;padding:2px;border:1px solid var(--border);border-radius:6px;cursor:pointer;}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:14px 16px 4px;margin:0 0 18px;}
+  legend{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);padding:0 6px;}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text);margin:9px 0;cursor:pointer;}
+  .chk input{width:auto;margin:0;}
+  #passwordWrap{margin:6px 0 0 26px;max-width:240px;}
+  .hint{font-size:11.5px;color:var(--text-dim);margin:4px 0 12px;}
+  #genPdfBtn{
+    width:100%;padding:13px;border:none;border-radius:8px;background:var(--primary);color:#fff;
+    font-weight:700;font-size:15px;cursor:pointer;
+  }
+  #genPdfBtn:hover{background:#245a92;}
+  #receiptFrame{display:block;width:100%;height:92vh;border:0;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+
+<div class="mode-switch" role="tablist">
+  <button type="button" id="tabInvoice" class="mode-tab active" role="tab" aria-selected="true">🧾 Invoice (PDF)</button>
+  <button type="button" id="tabReceipt" class="mode-tab" role="tab" aria-selected="false">🧻 Cash register receipt (roll)</button>
+</div>
+
+<div id="invoicePanel">
+  <h1>Invoice Generator — QA</h1>
+  <p class="subtitle">Generates a test invoice PDF, with optional and combinable PDF protection.</p>
+
+  <fieldset>
+    <legend>Company</legend>
+    <div class="field-row">
+      <div class="field">
+        <label for="companyName">Company name</label>
+        <input type="text" id="companyName" value="My Company">
+      </div>
+      <div class="field">
+        <label for="companyColor">Primary color</label>
+        <input type="color" id="companyColor" value="#2b6cb0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="companyFooter">Footer text</label>
+      <input type="text" id="companyFooter" placeholder="Leave empty = “<Company name> — All rights reserved”">
+    </div>
+  </fieldset>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="creatorName">Creator name</label>
+      <input type="text" id="creatorName" value="QA">
+    </div>
+    <div class="field">
+      <label for="clientName">Client name</label>
+      <input type="text" id="clientName" value="QA Tester">
+    </div>
+  </div>
+  <fieldset><legend>Invoice items / services</legend>
+    <div class="invoice-item-grid" style="font-weight:600;font-size:12px"><span>Description</span><span>Quantity</span><span>Unit price ($)</span><span>Line total</span><span></span></div>
+    <div id="invoiceItems"></div>
+    <button type="button" id="addInvoiceItem" style="padding:8px;margin:8px 0;border:1px solid var(--border);border-radius:6px;cursor:pointer">+ Add item / service</button>
+    <div class="field-row" style="align-items:end">
+      <div class="field"><label for="invoiceAutoCount">Auto-generate items</label><input type="number" id="invoiceAutoCount" min="1" max="10" step="1" value="5"></div>
+      <div class="field"><button type="button" id="invoiceAutoGenerate" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;cursor:pointer">Generate items (random prices)</button></div>
+    </div>
+    <p class="hint">Auto-generation replaces the current list using the invoice random seed. All items remain editable.</p>
+    <p class="hint">Up to 10 items per invoice. Negative unit prices are allowed for credit and negative testing. Taxes apply to the subtotal.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Taxes &amp; Billing</legend>
+    <div class="field"><label for="invoiceTaxPreset">Tax configuration</label>
+    <select id="invoiceTaxPreset" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px">
+      <option value="none">No tax</option><option value="qc">Quebec — TPS / TVQ</option><option value="gst">Canada — TPS / GST</option><option value="hst">Canada — TVH / HST</option><option value="fr">France — TVA</option><option value="dz">Algeria — TVA</option><option value="custom">Custom taxes</option>
+    </select></div>
+    <div id="invoiceTaxFields" hidden>
+      <div class="field-row"><div class="field"><label for="invoiceTaxName1">Tax 1 name</label><input id="invoiceTaxName1" type="text" maxlength="24"></div><div class="field"><label for="invoiceTaxRate1">Rate (%)</label><input id="invoiceTaxRate1" type="number" min="0" max="100" step="0.001" value="0"></div></div>
+      <div class="field-row"><div class="field"><label for="invoiceTaxName2">Tax 2 name (optional)</label><input id="invoiceTaxName2" type="text" maxlength="24"></div><div class="field"><label for="invoiceTaxRate2">Rate (%)</label><input id="invoiceTaxRate2" type="number" min="0" max="100" step="0.001" value="0"></div></div>
+    </div>
+    <p class="hint">Editable test rates. Each tax is calculated on the subtotal and rounded separately to cents. Currency remains dollars.</p>
+    <div id="invoiceTaxPreview" aria-live="polite" style="margin-bottom:12px;font-size:13px"></div>
+  </fieldset>
+  <fieldset>
+    <legend>PDF protection (combinable options)</legend>
+    <label class="chk"><input type="checkbox" id="optPassword"> Password-protect (required to open the PDF)</label>
+    <div id="passwordWrap" hidden>
+      <input type="text" id="pdfPassword" value="1234" placeholder="Password">
+    </div>
+    <label class="chk"><input type="checkbox" id="optNoEdit"> Prevent editing / copying (non-editable PDF)</label>
+    <label class="chk"><input type="checkbox" id="optNoPrint"> Prevent printing</label>
+    <div class="hint">No box checked = unrestricted PDF (no restrictions, no password).</div>
+  </fieldset>
+
+  <fieldset><legend>Batch generation and reproducibility</legend>
+<div class="field-row"><div class="field"><label for="invoiceCount">Number of invoices (1–200)</label><input type="number" id="invoiceCount" min="1" max="200" value="1"></div><div class="field"><label for="invoiceDate">Reference date and time</label><input type="datetime-local" id="invoiceDate" step="1"></div></div>
+<label class="chk"><input type="checkbox" id="invoiceVary"> Vary item unit prices deterministically</label>
+<div class="field"><label for="invoiceSeed">Random seed</label><input type="text" id="invoiceSeed" value="QA-001"></div>
+<label class="chk"><input type="checkbox" id="invoiceJson" checked> Export expected values (JSON)</label>
+<p class="hint">Batch output: one PDF containing multiple invoices, with a separate JSON manifest.</p></fieldset>
+<button id="genPdfBtn" type="button">Generate PDF</button>
+</div>
+
+<div id="receiptPanel" hidden>
+  <iframe id="receiptFrame" title="Cash register receipt generator"></iframe>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const p2 = n => String(n).padStart(2,'0');
+  // Seeded PRNG for reproducible synthetic test data.
+  function seededRandom(seed){
+    let h = 2166136261;
+    for(const c of String(seed)){ h = Math.imul(h ^ c.charCodeAt(0), 16777619); }
+    return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function saveJson(name, data){
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const a = document.createElement('a'); a.href=url; a.download=name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+
+  function hexToRgb(hex){
+    const num = parseInt((hex || '#2b6cb0').slice(1), 16);
+    return [(num>>16)&255, (num>>8)&255, num&255];
+  }
+  function money(n){
+    return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function stamp(d){
+    return d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + '_' + p2(d.getHours()) + p2(d.getMinutes());
+  }
+  const taxPresets = {none:['',0,'',0],qc:['TPS',5,'TVQ',9.975],gst:['TPS / GST',5,'',0],hst:['TVH / HST',13,'',0],fr:['TVA',20,'',0],dz:['TVA',19,'',0],custom:['Tax 1',0,'',0]};
+  function invoiceTaxes(){
+    if($('invoiceTaxPreset').value === 'none') return [];
+    return [1,2].map(i=>({name:$('invoiceTaxName'+i).value.trim(),rate:Number($('invoiceTaxRate'+i).value)})).filter(t=>t.name || t.rate);
+  }
+  function billing(amount,taxes){
+    const cents = n => Math.sign(n)*Math.round((Math.abs(n)+Number.EPSILON)*100);
+    const subtotalCents = cents(amount);
+    const lines = taxes.map(t=>({...t,amount:Math.sign(subtotalCents)*Math.round(Math.abs(subtotalCents)*Math.round(t.rate*1000)/100000)/100}));
+    const taxCents = lines.reduce((sum,t)=>sum+cents(t.amount),0);
+    return {subtotal:subtotalCents/100,taxes:lines,taxTotal:taxCents/100,total:(subtotalCents+taxCents)/100};
+  }
+  const roundMoney = n => Math.sign(n)*Math.round((Math.abs(n)+Number.EPSILON)*100)/100;
+  function readItems(){
+    return Array.from($('invoiceItems').children).map(row=>{
+      const [name,qty,price]=row.querySelectorAll('input');
+      const quantity=Number(qty.value), unitPrice=Number(price.value);
+      return {description:name.value.trim(),quantity,unitPrice,lineTotal:roundMoney(quantity*unitPrice),valid:!!name.value.trim() && qty.value!=='' && price.value!=='' && qty.checkValidity() && price.checkValidity() && Number.isFinite(quantity*unitPrice)};
+    });
+  }
+  function addInvoiceItem(description='',quantity=1,price=''){
+    if($('invoiceItems').children.length>=10) return;
+    const row=document.createElement('div'); row.className='invoice-item-grid';
+    row.innerHTML='<input type="text" aria-label="Item description" maxlength="55" required><input type="number" aria-label="Quantity" min="0.001" max="99999" step="0.001" required><input type="number" aria-label="Unit price" min="-999999" max="999999" step="0.01" required><output aria-label="Line total"></output><button type="button" aria-label="Remove item">×</button>';
+    const inputs=row.querySelectorAll('input'); [description,quantity,price].forEach((v,i)=>inputs[i].value=v);
+    row.addEventListener('input',updateTaxPreview);
+    row.querySelector('button').addEventListener('click',()=>{row.remove(); if(!$('invoiceItems').children.length) addInvoiceItem(); updateTaxPreview();});
+    $('invoiceItems').appendChild(row); updateTaxPreview();
+  }
+  $('addInvoiceItem').addEventListener('click',()=>addInvoiceItem());
+  function updateTaxPreview(){
+    const items=readItems(), taxes=invoiceTaxes();
+    $('addInvoiceItem').disabled=items.length>=10;
+    Array.from($('invoiceItems').children).forEach((row,i)=>row.querySelector('output').textContent=items[i].valid?money(items[i].lineTotal):'—');
+    if(!items.length || items.some(it=>!it.valid)){ $('invoiceTaxPreview').textContent='Enter valid item descriptions, quantities and prices.'; return; }
+    const amount=roundMoney(items.reduce((sum,it)=>sum+it.lineTotal,0));
+    if(taxes.some(t=>!t.name || !Number.isFinite(t.rate) || t.rate<0 || t.rate>100)){ $('invoiceTaxPreview').textContent='Enter valid tax names and rates (0–100%).'; return; }
+    const b=billing(amount,taxes);
+    $('invoiceTaxPreview').textContent=['Subtotal: '+money(b.subtotal),...b.taxes.map(t=>t.name+' ('+t.rate+'%): '+money(t.amount)),'Total: '+money(b.total)].join(' | ');
+  }
+  $('invoiceTaxPreset').addEventListener('change',()=>{
+    const key=$('invoiceTaxPreset').value, p=taxPresets[key];
+    $('invoiceTaxFields').hidden=key==='none';
+    ['invoiceTaxName1','invoiceTaxRate1','invoiceTaxName2','invoiceTaxRate2'].forEach((id,i)=>$(id).value=p[i]);
+    updateTaxPreview();
+  });
+  ['invoiceTaxName1','invoiceTaxRate1','invoiceTaxName2','invoiceTaxRate2'].forEach(id=>$(id).addEventListener('input',updateTaxPreview));
+  const invoiceCatalogue = [
+    ['Whole wheat bread',2.35], ['2% milk 1L',1.10], ['Ground coffee 250g',4.90],
+    ['Golden apples (kg)',2.20], ['Basmati rice 1kg',2.80], ['Olive oil 500ml',5.40],
+    ['Orange juice 1L',2.05], ['Dark chocolate 100g',1.90], ['Eggs x6',2.10],
+    ['Penne pasta 500g',1.05], ['Liquid soap 500ml',2.75], ['Tea bags x25',2.55]
+  ];
+  $('invoiceAutoGenerate').addEventListener('click',()=>{
+    const countField=$('invoiceAutoCount');
+    if(!countField.value || !countField.checkValidity()){countField.reportValidity();return;}
+    const random=seededRandom($('invoiceSeed').value+':items');
+    const pool=invoiceCatalogue.slice();
+    $('invoiceItems').replaceChildren();
+    for(let i=0;i<Number(countField.value);i++){
+      const [name,price]=pool.splice(Math.floor(random()*pool.length),1)[0];
+      addInvoiceItem(name,1+Math.floor(random()*4),Math.max(0.10,+(price*(0.7+random()*0.6)).toFixed(2)));
+    }
+    updateTaxPreview();
+  });
+  [['Whole wheat bread',1,2.35],['2% milk 1L',2,1.10],['Ground coffee 250g',1,4.90],['Golden apples (kg)',1.2,2.20]].forEach(it=>addInvoiceItem(...it));
+  function readForm(){
+    const name = $('companyName').value.trim() || 'My Company';
+    return {
+      name,
+      color: hexToRgb($('companyColor').value),
+      footer: $('companyFooter').value.trim() || (name + ' — All rights reserved'),
+      creator: $('creatorName').value.trim() || 'QA',
+      client: $('clientName').value.trim() || 'QA Tester',
+      taxes: invoiceTaxes(),
+      items: readItems()
+    };
+  }
+
+  function drawInvoice(doc, d, number, dateStr, timeStr){
+    const [r,g,b] = d.color;
+    const W = (txt, max) => doc.splitTextToSize(txt, max);
+
+    // Header band: company name (auto-shrunk to fit) + INVOICE / number
+    doc.setFillColor(r,g,b); doc.rect(10,10,190,35,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold');
+    let fs = 20; doc.setFontSize(fs);
+    while(fs > 10 && doc.getTextWidth(d.name) > 115){ doc.setFontSize(--fs); }
+    doc.text(W(d.name, 115)[0], 18, 30);
+    doc.setFontSize(26); doc.text('INVOICE', 195, 22, {align:'right'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    doc.text('No. ' + number, 195, 30, {align:'right'});
+
+    doc.setDrawColor(r,g,b); doc.setLineWidth(0.5); doc.line(15,50,195,50);
+
+    // From / Billed to
+    doc.setTextColor(r,g,b); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text(W(d.name.toUpperCase(), 95)[0], 15, 58);
+    doc.text('BILLED TO:', 120, 58);
+    doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80); doc.setFontSize(9);
+    doc.text('Billing department', 15, 63);
+    doc.setTextColor(0,0,0); doc.setFontSize(11);
+    doc.text(W(d.client, 75)[0], 120, 65);
+    doc.setTextColor(100,100,100); doc.setFontSize(9);
+    doc.text('Issue date: ' + dateStr, 120, 73);
+    doc.text('Time: ' + timeStr, 120, 78);
+
+    doc.setDrawColor(220,220,220); doc.line(15,85,195,85);
+
+    // Item table (maximum 10 rows, one page per invoice)
+    doc.setFillColor(r,g,b); doc.rect(15,91,180,9,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    doc.text('DESCRIPTION',18,97); doc.text('QTY',115,97,{align:'right'}); doc.text('UNIT PRICE',155,97,{align:'right'}); doc.text('TOTAL',192,97,{align:'right'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(8);
+    d.items.forEach((it,i)=>{
+      const y=105+i*9;
+      if(i%2===0){doc.setFillColor(245,245,245);doc.rect(15,y-5,180,9,'F');}
+      doc.setTextColor(40,40,40);
+      const lines=W(it.description,76); doc.text(lines.slice(0,2),18,y-1);
+      doc.text(String(it.quantity),115,y,{align:'right'}); doc.text(money(it.unitPrice),155,y,{align:'right'}); doc.text(money(it.lineTotal),192,y,{align:'right'});
+    });
+
+    // Tax breakdown and total
+    const bill = billing(d.amount,d.taxes);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(50,50,50);
+    doc.text('Subtotal (before tax)',105,199); doc.text(money(bill.subtotal),190,199,{align:'right'});
+    bill.taxes.forEach((t,i)=>{ const y=206+i*7; doc.text(t.name+' ('+t.rate+'%)',110,y); doc.text(money(t.amount),190,y,{align:'right'}); });
+    doc.text('Total tax',105,221); doc.text(money(bill.taxTotal),190,221,{align:'right'});
+    doc.setFillColor(r,g,b); doc.rect(110,226,85,17,'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(10); doc.text('TOTAL DUE (incl. tax):',115,232);
+    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.text(money(bill.total),190,240,{align:'right'});
+    doc.setTextColor(100,100,100); doc.setFont('helvetica','normal'); doc.setFontSize(8);
+    doc.text('Payment terms: Net 30 days',15,247); doc.text('Thank you for your business!',15,252);
+    doc.setTextColor(180,0,0); doc.setFont('helvetica','bold'); doc.setFontSize(12);
+    doc.text('FOR QA TESTING ONLY — NOT A VALID INVOICE',105,267,{align:'center'});
+
+    // Footer band
+    doc.setFillColor(r,g,b); doc.rect(0,280,210,17,'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(9);
+    doc.text(W(d.footer, 190)[0], 105, 288, {align:'center'});
+    doc.setFontSize(8);
+    doc.text('Document generated by ' + d.creator + ' on ' + dateStr + ' at ' + timeStr, 105, 294, {align:'center'});
+  }
+
+  function generatePDF(){
+    const d = readForm();
+    if(!d.items.length || d.items.some(it=>!it.valid)){ alert('Enter valid item descriptions, quantities and prices.'); return; }
+    if(d.taxes.some(t=>!t.name || !Number.isFinite(t.rate) || t.rate<0 || t.rate>100) || (!$('invoiceTaxFields').hidden && [1,2].some(i=>!$('invoiceTaxRate'+i).checkValidity()))){ alert('Enter valid tax names and rates (0–100%).'); return; }
+    if(!window.jspdf){ alert('The PDF library could not be loaded (internet connection required).'); return; }
+
+    const noPrint = $('optNoPrint').checked, noEdit = $('optNoEdit').checked, usePwd = $('optPassword').checked;
+    const pwd = $('pdfPassword').value || '1234';
+    const options = {};
+    if(noPrint || noEdit || usePwd){
+      const perms = [];
+      if(!noPrint) perms.push('print');
+      if(!noEdit) perms.push('modify','copy','annot-forms');
+      options.encryption = { ownerPassword: usePwd ? pwd + '_owner' : 'invoice_owner_lock', userPermissions: perms };
+      if(usePwd) options.encryption.userPassword = pwd;
+    }
+
+    const doc = new window.jspdf.jsPDF(options);
+    const now = new Date($('invoiceDate').value);
+    if(!Number.isFinite(now.getTime())){ alert('Choose a valid reference date.'); return; }
+    const dateStr = now.getFullYear() + '-' + p2(now.getMonth()+1) + '-' + p2(now.getDate());
+    const timeStr = p2(now.getHours()) + ':' + p2(now.getMinutes());
+    const count = Math.min(200, Math.max(1, parseInt($('invoiceCount').value,10)||1));
+    const seed = $('invoiceSeed').value, random = seededRandom(seed);
+    const records = [];
+    for(let i=0;i<count;i++){
+      if(i) doc.addPage();
+      const number = stamp(now) + '-' + String(i+1).padStart(3,'0');
+      const items=d.items.map(({valid,...it})=>{const unitPrice=i && $('invoiceVary').checked?roundMoney(it.unitPrice*(0.7+random()*0.6)):it.unitPrice;return {...it,unitPrice,lineTotal:roundMoney(it.quantity*unitPrice)};});
+      const data={...d,items,amount:roundMoney(items.reduce((sum,it)=>sum+it.lineTotal,0)),description:items.map(it=>it.description).join('; ')};
+      drawInvoice(doc,data,number,dateStr,timeStr);
+      records.push({page:i+1, number,date:dateStr,time:timeStr,company:data.name,client:data.client,creator:data.creator,description:data.description,items:data.items,amount:data.amount,amountDisplay:money(data.amount),...billing(data.amount,data.taxes),totalDisplay:money(billing(data.amount,data.taxes).total),taxPreset:$('invoiceTaxPreset').value,footer:data.footer});
+    }
+    const filename = 'invoice_' + stamp(now);
+    doc.save(filename + '.pdf');
+    if($('invoiceJson').checked) saveJson(filename+'.json',{type:'synthetic-invoices',seed,referenceDate:$('invoiceDate').value,protection:{passwordRequired:usePwd,noPrint,noEdit},records});
+  }
+
+  const initialDate = new Date();
+  $('invoiceDate').value = new Date(initialDate.getTime()-initialDate.getTimezoneOffset()*60000).toISOString().slice(0,19);
+  $('optPassword').addEventListener('change', function(){ $('passwordWrap').hidden = !this.checked; });
+  $('genPdfBtn').addEventListener('click', generatePDF);
+
+  // ---------- Mode switch (Invoice PDF <-> Receipt roll) ----------
+  const tabs = { invoice: $('tabInvoice'), receipt: $('tabReceipt') };
+  function showMode(mode){
+    $('invoicePanel').hidden = mode !== 'invoice';
+    $('receiptPanel').hidden = mode !== 'receipt';
+    for(const k in tabs){
+      tabs[k].classList.toggle('active', k === mode);
+      tabs[k].setAttribute('aria-selected', String(k === mode));
+    }
+    const frame = $('receiptFrame');
+    if(mode === 'receipt' && !frame.dataset.loaded){
+      frame.srcdoc = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Receipt generator — QA</title></head><body>'
+        + $('receiptTemplate').innerHTML + '</body></html>';
+      frame.dataset.loaded = '1';
+    }
+  }
+  tabs.invoice.addEventListener('click', () => showMode('invoice'));
+  tabs.receipt.addEventListener('click', () => showMode('receipt'));
+})();
+</script>
+
+<!-- ======================================================================
+     Receipt (roll) generator — rendered inside the iframe on demand.
+     Kept in an inert <template> so its styles/scripts stay isolated.
+     ====================================================================== -->
+<template id="receiptTemplate">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-shadow:#d8d3c2; --ink:#2a2a28; --ink-fade:#9b968a;
+    --bg:#1c1d1f; --panel:#26282b; --panel-2:#2f3134; --accent:#e8b04b;
+    --border:#3a3c40; --text:#dcdad4; --text-dim:#8f9095;
+    --mono:"Courier New","Cutive Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;}
+  .app{display:flex;min-height:100vh;}
+
+  /* ---------- LEFT: CONTROL PANEL ---------- */
+  .panel{width:380px;flex-shrink:0;background:var(--panel);padding:22px 20px 40px;border-right:1px solid var(--border);overflow-y:auto;max-height:100vh;}
+  .panel h1{font-size:15px;letter-spacing:.3px;margin:0 0 3px;color:var(--accent);font-weight:700;}
+  .panel .sub{font-size:12px;color:var(--text-dim);margin:0 0 20px;line-height:1.5;}
+  fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 16px;padding:12px 14px 14px;}
+  legend{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-dim);padding:0 6px;}
+  label{display:block;font-size:12.5px;color:var(--text);margin:8px 0 4px;}
+  input[type=text],input[type=number],input[type=datetime-local],select{
+    width:100%;background:var(--panel-2);border:1px solid var(--border);color:var(--text);
+    padding:7px 8px;border-radius:4px;font-size:13px;
+  }
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .row{display:flex;gap:8px;}
+  .row > *{flex:1;}
+  .item-row{display:grid;grid-template-columns:1fr 46px 62px 26px;gap:6px;margin-bottom:6px;align-items:center;}
+  .item-row input{padding:6px 7px;font-size:12.5px;}
+  .item-row button{background:#4a2b2b;color:#e8a5a5;border:none;border-radius:4px;height:28px;cursor:pointer;font-size:14px;}
+  .add-item{margin-top:4px;width:100%;background:var(--panel-2);border:1px dashed var(--border);color:var(--text-dim);padding:7px;border-radius:4px;cursor:pointer;font-size:12.5px;}
+  .add-item:hover{border-color:var(--accent);color:var(--accent);}
+  .btn{width:100%;padding:11px;border:none;border-radius:6px;font-size:13.5px;font-weight:600;cursor:pointer;letter-spacing:.2px;}
+  .btn-primary{background:var(--accent);color:#231a05;margin-top:6px;}
+  .btn-primary:hover{background:#f0bd63;}
+  .btn-secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--border);margin-top:8px;}
+  .btn-secondary:hover{border-color:var(--text-dim);}
+  .checkbox-line{display:flex;align-items:center;gap:8px;margin:8px 0;}
+  .checkbox-line input{width:auto;}
+  .checkbox-line label{margin:0;font-size:12.5px;}
+  .val-badge{float:right;color:var(--accent);font-size:11.5px;}
+  .hint{font-size:11px;color:var(--text-dim);margin-top:4px;line-height:1.4;}
+  [hidden]{display:none !important;}
+
+  /* ---------- RIGHT: PREVIEW STAGE ---------- */
+  .stage{flex:1;overflow-y:auto;padding:40px 20px 80px;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 0%,#24262a 0%,var(--bg) 60%);}
+  .stage-toolbar{width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .stage-toolbar .count{font-size:12px;color:var(--text-dim);}
+  .icon-btn{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:5px;font-size:12.5px;cursor:pointer;}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  .roll{background:linear-gradient(180deg,#151617,#0f1011);padding:30px 30px 50px;border-radius:4px;box-shadow:inset 0 0 40px rgba(0,0,0,.6);}
+  .roll.roll-rotate-screen .rotate-wrap{
+    transform:rotate(var(--print-angle,0deg)) scale(var(--rot-scale,1));
+    transform-origin:center center;margin:var(--rot-my,0px) var(--rot-mx,0px);
+  }
+  .print-page{display:block;text-align:center;}
+  .rotate-wrap{display:inline-block;}
+
+  .receipt,.receipt-back{
+    position:relative;width:302px;background:var(--paper);color:var(--ink);font-family:var(--mono);
+    padding:18px 16px 26px;margin:0 auto 26px;text-align:left;
+    box-shadow:0 2px 0 var(--paper-shadow),0 10px 24px rgba(0,0,0,.45);
+  }
+  .receipt{
+    font-size:12px;line-height:1.5;
+    clip-path:polygon(
+      0% 0%,100% 0%,100% 97%,
+      96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,76% 97%,72% 100%,
+      68% 97%,64% 100%,60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,
+      40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,20% 97%,16% 100%,
+      12% 97%,8% 100%,4% 97%,0% 100%
+    );
+  }
+  .receipt-back{font-size:11px;min-height:160px;}
+  .receipt::before,.receipt-back::before{ /* subtle paper grain */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:multiply;
+  }
+  .receipt.clean::before,.receipt-back.clean::before{display:none;}
+  .receipt.clean{clip-path:none;}
+  .receipt-back .rb-label{text-align:center;color:#8a8578;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+  .r-center{text-align:center;}
+  .r-title{font-weight:700;font-size:14px;letter-spacing:.5px;}
+  .r-line{border-top:1px dashed var(--ink-fade);margin:8px 0;}
+  .r-meta{font-size:11px;color:#4a4842;}
+  .r-item{display:flex;justify-content:space-between;gap:6px;margin:3px 0;}
+  .r-item .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .r-item .qty{width:26px;text-align:right;color:#4a4842;}
+  .r-item .price{width:64px;text-align:right;}
+  .r-total-row{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-top:6px;}
+  .r-sub-row{display:flex;justify-content:space-between;font-size:11.5px;color:#4a4842;}
+  .r-barcode{height:36px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px,var(--ink) 3px 4px,transparent 4px 7px);}
+  .r-footer{margin-top:10px;font-size:10.5px;color:#5a574f;}
+
+  /* defect overlays injected by JS */
+  .fade-band{position:absolute;left:0;right:0;pointer-events:none;background:linear-gradient(180deg,var(--paper) 0%,rgba(244,241,232,0) 15%,rgba(244,241,232,0) 85%,var(--paper) 100%);}
+  .streak{position:absolute;top:0;bottom:0;width:6px;pointer-events:none;background:rgba(244,241,232,.55);filter:blur(1px);}
+  .noise-layer{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;}
+
+  .pen-mark{
+    position:absolute;z-index:5;pointer-events:auto;cursor:move;
+    font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;
+    white-space:nowrap;letter-spacing:.5px;user-select:none;touch-action:none;
+  }
+  .pen-mark:hover{outline:1px dashed rgba(0,0,0,.4);outline-offset:4px;}
+  .pen-mark.pen-bleed{filter:blur(.5px);}
+
+  @media print{
+    @page{margin:12mm;}
+    body *{visibility:hidden;}
+    .roll,.roll *{visibility:visible;}
+    .roll{position:static;background:none;box-shadow:none;padding:0;}
+    .print-page{text-align:center;padding:20mm 0;break-after:page;break-inside:avoid;}
+    .print-page:last-child{break-after:auto;}
+    .rotate-wrap{
+      transform:rotate(var(--print-angle,0deg)) scale(var(--rot-scale,1));
+      transform-origin:center center;margin:var(--rot-my,0px) var(--rot-mx,0px);
+    }
+    .receipt,.receipt-back{box-shadow:none;margin:0 auto;}
+  }
+</style>
+
+<div class="app">
+
+  <!-- ============ CONTROL PANEL ============ -->
+  <div class="panel">
+    <h1>RECEIPT GENERATOR — QA</h1>
+    <p class="sub">Creates a roll of fake cash register receipts with simulated thermal printing defects (faded areas, streaks, grain), to test reading/OCR or display in your QA scenarios.</p>
+
+    <fieldset>
+      <legend>Receipt header</legend>
+      <label for="storeName">Store name</label>
+      <input type="text" id="storeName" value="NORTH CORNER STORE">
+      <label for="storeAddr">Address / info line</label>
+      <input type="text" id="storeAddr" value="12 Main Street, Montreal, QC H2X 1Y4">
+      <label for="storeTax">GST / QST number (optional)</label>
+      <input type="text" id="storeTax" value="GST 000000000 RT0001 / QST 0000000000 TQ0001">
+    </fieldset>
+
+    <fieldset>
+      <legend>Currency</legend>
+      <div class="row">
+        <div>
+          <label for="currencySymbol">Symbol</label>
+          <select id="currencySymbol">
+            <option value="$" selected>$ CAD (Canadian dollar)</option>
+            <option value="€">€ Euro</option>
+            <option value="$us">$ USD (US dollar)</option>
+            <option value="£">£ Pound sterling</option>
+            <option value="CHF">CHF Swiss franc</option>
+            <option value="¥">¥ Yen</option>
+            <option value="custom">Other…</option>
+          </select>
+        </div>
+        <div>
+          <label for="currencyPos">Position</label>
+          <select id="currencyPos">
+            <option value="before" selected>Before ($12.50)</option>
+            <option value="after">After (12.50 $)</option>
+          </select>
+        </div>
+      </div>
+      <div id="customCurrencyWrap" hidden>
+        <label for="customCurrency">Custom symbol</label>
+        <input type="text" id="customCurrency" maxlength="5" value="Kč">
+      </div>
+      <div class="row">
+        <div>
+          <label for="decimalSep">Decimal separator</label>
+          <select id="decimalSep">
+            <option value="." selected>Point (12.50)</option>
+            <option value=",">Comma (12,50)</option>
+          </select>
+        </div>
+        <div></div>
+      </div>
+      <div class="checkbox-line">
+        <input type="checkbox" id="currencySpace">
+        <label for="currencySpace">Space between amount and symbol</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Items</legend>
+      <div id="itemsWrap"></div>
+      <button class="add-item" id="addItemBtn" type="button">+ Add an item</button>
+      <div class="row" style="margin-top:10px;align-items:end;">
+        <div>
+          <label for="autoItemCount">Auto-generate</label>
+          <input type="number" id="autoItemCount" min="1" max="40" value="5">
+        </div>
+        <div>
+          <button class="add-item" id="autoGenItemsBtn" type="button" style="margin-top:0;">Generate this many items (random prices)</button>
+        </div>
+      </div>
+      <div class="hint">Replaces the list above with the given number of items, picked at random with varying prices — you can edit them afterwards.</div>
+      <label for="payMode">Payment method</label>
+      <select id="payMode">
+        <option>DEBIT CARD</option>
+        <option>CREDIT CARD</option>
+        <option>CASH</option>
+        <option>CONTACTLESS</option>
+        <option>CHEQUE</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Taxes</legend>
+      <div class="checkbox-line">
+        <input type="checkbox" id="taxQuebec" checked>
+        <label for="taxQuebec">GST (federal) + QST (Quebec)</label>
+      </div>
+      <div class="row" id="quebecTaxRow">
+        <div>
+          <label for="gstRate">GST %</label>
+          <input type="number" id="gstRate" value="5" min="0" max="100" step="0.001">
+        </div>
+        <div>
+          <label for="qstRate">QST %</label>
+          <input type="number" id="qstRate" value="9.975" min="0" max="100" step="0.001">
+        </div>
+      </div>
+      <div id="singleTaxWrap" hidden>
+        <label for="taxRate">Single tax rate (%)</label>
+        <input type="number" id="taxRate" value="20" min="0" max="100" step="0.5">
+      </div>
+      <div class="hint">GST and QST are each calculated on the subtotal (not compounded), as on a real Quebec receipt.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Receipt — date, number, total</legend>
+      <label for="ticketDateTime">Date and time</label>
+      <input type="datetime-local" id="ticketDateTime">
+      <label for="ticketNumberInput">Receipt number</label>
+      <input type="text" id="ticketNumberInput" placeholder="Leave empty = randomly generated">
+      <div class="checkbox-line">
+        <input type="checkbox" id="overrideTotal">
+        <label for="overrideTotal">Force a total amount (replaces the computed total)</label>
+      </div>
+      <div id="overrideTotalWrap" hidden>
+        <label for="overrideTotalAmount">Total amount (free text, printed as-is — no formatting)</label>
+        <input type="text" id="overrideTotalAmount" placeholder="e.g. 59.40 / 59,40 / 59 40 / 59.4O">
+      </div>
+      <div class="hint">This field is printed exactly as typed (spaces, commas, periods, letters…), with no formatting or symbol added — useful to test OCR robustness.</div>
+      <div class="hint">For a roll of several receipts, the entered receipt number is incremented automatically from one receipt to the next; the date may advance when variation is enabled.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pen mark (OCR test)</legend>
+      <div class="checkbox-line">
+        <input type="checkbox" id="penMarkEnabled">
+        <label for="penMarkEnabled">Add a pen mark on the receipt</label>
+      </div>
+      <div id="penMarkOptions" hidden>
+        <label for="penMarkText">Handwritten text</label>
+        <input type="text" id="penMarkText" placeholder="e.g. 514-555-0182" value="514-555-0182">
+        <label for="penMarkMode">Where to place the mark</label>
+        <select id="penMarkMode">
+          <option value="bleed">Ink bleeding through from the back (see-through, mirrored)</option>
+          <option value="front">Note written directly on the front</option>
+          <option value="verso">Full back side (separate page after the receipt)</option>
+        </select>
+        <div class="row">
+          <div>
+            <label for="penMarkColor">Ink color</label>
+            <select id="penMarkColor">
+              <option value="#1a3d8f">Blue</option>
+              <option value="#111111">Black</option>
+              <option value="#8f1a1a">Red</option>
+            </select>
+          </div>
+          <div>
+            <label for="penMarkPosition">Position</label>
+            <select id="penMarkPosition">
+              <option value="top">Top (approximate)</option>
+              <option value="middle" selected>Middle (approximate)</option>
+              <option value="bottom">Bottom (approximate)</option>
+              <option value="random">Random</option>
+              <option value="anchor-ticketnum">On the receipt number</option>
+              <option value="anchor-date">On the date</option>
+              <option value="anchor-subtotal">On the subtotal</option>
+              <option value="anchor-gst">On the GST</option>
+              <option value="anchor-qst">On the QST</option>
+              <option value="anchor-below-taxes">Just below the taxes</option>
+              <option value="anchor-total">On the total (whole line)</option>
+              <option value="anchor-total-label">On the word “TOTAL”</option>
+              <option value="anchor-total-amount">On the total amount</option>
+              <option value="anchor-below-total">Just below the total</option>
+              <option value="anchor-payment">On the payment line</option>
+            </select>
+          </div>
+        </div>
+        <label for="penMarkOpacity">Visibility <span class="val-badge" id="penMarkOpacityVal">55%</span></label>
+        <input type="range" id="penMarkOpacity" min="5" max="100" value="55">
+        <div class="hint">“Ink bleeding through” simulates a word written on the back, visible through the paper on the front and mirrored — useful to check whether the OCR picks it up by mistake. “Full back side” adds a separate page right after each receipt, showing the back of the receipt.</div>
+        <div class="hint"><strong>Tip:</strong> once the receipt is generated, you can also click-and-drag the pen mark directly in the preview to place it exactly where you want.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Roll generation</legend>
+      <label for="receiptSeed">Random seed</label><input type="text" id="receiptSeed" value="QA-001">
+      <p class="hint">Same seed, reference date and settings reproduce the same roll. Set a date for reproducible output.</p>
+      <label for="ticketCount">Number of receipts to generate</label>
+      <input type="number" id="ticketCount" min="1" max="200" value="1">
+      <div class="checkbox-line">
+        <input type="checkbox" id="varyTickets" checked>
+        <label for="varyTickets">All receipts different (items, prices, time)</label>
+      </div>
+      <div class="hint">The 1st receipt uses the item list above; the following ones get other randomly picked items/prices (similar line count) and a time shifted by a few minutes. Uncheck to make every receipt reuse the list above.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Thermal printing defects</legend>
+      <label for="defectIntensity">Overall defect intensity <span class="val-badge" id="defectVal">45%</span></label>
+      <input type="range" id="defectIntensity" min="0" max="100" value="45">
+      <div class="checkbox-line"><input type="checkbox" id="optFade" checked><label for="optFade">Horizontal faded areas (low ink)</label></div>
+      <div class="checkbox-line"><input type="checkbox" id="optStreak" checked><label for="optStreak">Vertical streaks (dirty print head)</label></div>
+      <div class="checkbox-line"><input type="checkbox" id="optNoise" checked><label for="optNoise">Paper grain / noise</label></div>
+      <div class="checkbox-line"><input type="checkbox" id="optSkew" checked><label for="optSkew">Slight misalignment / tilt</label></div>
+      <div class="checkbox-line"><input type="checkbox" id="optCurl"><label for="optCurl">Crumpled receipt (visual curl)</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rotation on print / export</legend>
+      <label for="printAngle">Tilt angle <span class="val-badge" id="printAngleVal">0°</span></label>
+      <input type="range" id="printAngle" min="-180" max="180" value="0" step="1">
+      <div class="checkbox-line">
+        <input type="checkbox" id="applyAngleOnScreen">
+        <label for="applyAngleOnScreen">Also apply to the on-screen preview</label>
+      </div>
+      <div class="hint">From -180° to +180° (180° = upside-down receipt). Each receipt is printed on its own page, centered then rotated; space is reserved according to the angle and the receipt is scaled down if needed to fit the page. Applies to printing (Ctrl+P → PDF) and to the downloaded .html file.</div>
+    </fieldset>
+
+    <button class="btn btn-primary" id="generateBtn" type="button">Generate roll</button>
+    <button class="btn btn-secondary" id="reshuffleBtn" type="button">Re-roll the same defects (new draw)</button>
+    <button class="btn btn-secondary" id="printBtn" type="button">Print / Export to PDF</button>
+  </div>
+
+  <!-- ============ PREVIEW STAGE ============ -->
+  <div class="stage">
+    <div class="stage-toolbar">
+      <span class="count" id="statusLine">Ready to generate.</span>
+      <button class="icon-btn" id="receiptJsonBtn" type="button">Export expected JSON</button><button class="icon-btn" id="downloadHtmlBtn" type="button">Download this roll (.html)</button>
+    </div>
+    <div class="roll" id="roll"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const p2 = n => String(n).padStart(2,'0');
+  // Seeded PRNG for reproducible synthetic test data.
+  function seededRandom(seed){
+    let h = 2166136261;
+    for(const c of String(seed)){ h = Math.imul(h ^ c.charCodeAt(0), 16777619); }
+    return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function saveJson(name, data){
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const a = document.createElement('a'); a.href=url; a.download=name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  let random = seededRandom("QA-001"), drawIndex = 0, expected = [], manifest = {};
+  const rand = (min, max) => min + random()*(max-min);
+  const pick = arr => arr[Math.floor(random()*arr.length)];
+  const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const formatDT = d => p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+'  '+p2(d.getHours())+':'+p2(d.getMinutes());
+  const stamp = d => d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'_'+p2(d.getHours())+p2(d.getMinutes());
+  const toggle = (checkId, targetId) => $(checkId).addEventListener('change', function(){ $(targetId).hidden = !this.checked; });
+
+  // ---------- Item rows ----------
+  const itemsWrap = $('itemsWrap');
+
+  function addItemRow(name, qty, price){
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML =
+      '<input type="text" class="it-name" placeholder="Item name" value="'+ escapeHtml(name||'') +'">' +
+      '<input type="number" class="it-qty" min="1" step="1" value="'+ (qty!=null?qty:1) +'">' +
+      '<input type="number" class="it-price" min="0" step="0.01" value="'+ (price!=null?price:0) +'">' +
+      '<button type="button" title="Remove">×</button>';
+    row.querySelector('button').addEventListener('click', () => row.remove());
+    itemsWrap.appendChild(row);
+  }
+
+  [['Whole wheat bread', 1, 2.35], ['2% milk 1L', 2, 1.10], ['Ground coffee 250g', 1, 4.90], ['Golden apples (kg)', 1.2, 2.20]]
+    .forEach(it => addItemRow(...it));
+
+  $('addItemBtn').addEventListener('click', () => addItemRow('', 1, 0));
+
+  function getManualItems(){
+    const items = [];
+    itemsWrap.querySelectorAll('.item-row').forEach(r => {
+      const name = r.querySelector('.it-name').value.trim();
+      const qty = parseFloat(r.querySelector('.it-qty').value) || 0;
+      const price = parseFloat(r.querySelector('.it-price').value) || 0;
+      if(name && qty > 0) items.push({name, qty, price});
+    });
+    return items;
+  }
+
+  // ---------- Random catalogue ----------
+  const CATALOGUE = [
+    ['Baguette',0.95],['Plain yogurt x8',2.60],['Unsalted butter 250g',2.15],
+    ['Orange juice 1L',2.05],['Penne pasta 500g',1.05],['Basmati rice 1kg',2.80],
+    ['Tomatoes (kg)',3.10],['Bananas (kg)',1.85],['Shredded cheese 200g',2.45],
+    ['Mineral water 1.5L',0.55],['Dark chocolate 100g',1.90],['Cereal 375g',3.30],
+    ['Liquid soap 500ml',2.75],['Toilet paper x6',3.95],['Eggs x6',2.10],
+    ['Sliced ham x4',2.90],['Olive oil 500ml',5.40],['White sugar 1kg',1.30],
+    ['All-purpose flour 1kg',0.99],['Fine salt 500g',0.65],['Strawberry jam 370g',2.35],
+    ['Shortbread cookies',1.75],['Tomato sauce 500g',1.20],['Tea bags x25',2.55]
+  ];
+  function randomItem([name, basePrice]){
+    // vary the price (±30%) so receipts aren't always identical
+    return { name, qty: random() < 0.3 ? Math.ceil(rand(2,4)) : 1, price: Math.max(0.10, +(basePrice * rand(0.7, 1.3)).toFixed(2)) };
+  }
+  // Unique items while the catalogue allows it, then repeats
+  function pickRandomItems(n){
+    const pool = CATALOGUE.slice(), out = [];
+    for(let i=0;i<n;i++){
+      out.push(randomItem(pool.length ? pool.splice(Math.floor(random()*pool.length),1)[0] : pick(CATALOGUE)));
+    }
+    return out;
+  }
+
+  // ---------- Formatting ----------
+  function currencySymbol(){
+    const sel = $('currencySymbol').value;
+    if(sel === 'custom') return $('customCurrency').value.trim() || '$';
+    return sel === '$us' ? '$' : sel;
+  }
+  function fmt(n){
+    const sym = currencySymbol();
+    const sp = $('currencySpace').checked ? ' ' : '';
+    const amount = n.toFixed(2).replace('.', $('decimalSep').value);
+    return $('currencyPos').value === 'before' ? sym + sp + amount : amount + sp + sym;
+  }
+  const randomTicketNumber = () => String(Math.floor(rand(1,999999))).padStart(6,'0');
+  const randomDateTime = () => formatDT(new Date(new Date(2026,0,1).getTime() - Math.floor(random()*1000*60*60*24*30)));
+  function manualDateTime(offsetMin){
+    const v = $('ticketDateTime').value;
+    if(!v) return null;
+    const d = new Date(new Date(v).getTime() + offsetMin*60000);
+    return isNaN(d.getTime()) ? null : formatDT(d);
+  }
+  function incrementTicketNumber(base, index){
+    if(index <= 0) return base;
+    const m = base.match(/^(.*?)(\d+)(\D*)$/);
+    if(m) return m[1] + (parseInt(m[2],10) + index).toString().padStart(m[2].length,'0') + m[3];
+    return base + '-' + (index+1);
+  }
+  function nowForDatetimeLocal(){
+    const d = new Date();
+    return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes());
+  }
+
+  // ---------- Receipt builder ----------
+  function buildReceipt(items, opts, index, dateOffsetMin, pen){
+    const store = $('storeName').value || 'STORE';
+    const addr = $('storeAddr').value;
+    const taxId = $('storeTax').value;
+    const payMode = $('payMode').value;
+    const subtotal = items.reduce((s,it) => s + it.qty*it.price, 0);
+
+    let taxHtml, total;
+    if($('taxQuebec').checked){
+      const gst = parseFloat($('gstRate').value) || 0, qst = parseFloat($('qstRate').value) || 0;
+      const gstAmt = subtotal*gst/100, qstAmt = subtotal*qst/100;
+      total = subtotal + gstAmt + qstAmt;
+      taxHtml =
+        '<div class="r-sub-row r-gst-row"><span>GST ('+ gst +'%)</span><span>'+ escapeHtml(fmt(gstAmt)) +'</span></div>' +
+        '<div class="r-sub-row r-qst-row r-tax-last"><span>QST ('+ qst +'%)</span><span>'+ escapeHtml(fmt(qstAmt)) +'</span></div>';
+    } else {
+      const rate = parseFloat($('taxRate').value) || 0, taxAmt = subtotal*rate/100;
+      total = subtotal + taxAmt;
+      taxHtml = '<div class="r-sub-row r-tax-last"><span>TAX ('+ rate +'%)</span><span>'+ escapeHtml(fmt(taxAmt)) +'</span></div>';
+    }
+
+    const totalDisplay = $('overrideTotal').checked ? escapeHtml($('overrideTotalAmount').value) : escapeHtml(fmt(total));
+    const manualNumber = $('ticketNumberInput').value.trim();
+    const number = manualNumber ? incrementTicketNumber(manualNumber, index) : randomTicketNumber();
+    const dateTime = manualDateTime(dateOffsetMin) || randomDateTime();
+
+    expected.push({receiptIndex:index+1, page:index*(pen.enabled && pen.mode==='verso' && pen.text.trim()?2:1)+1, store,address:addr,taxId,number,dateTime,paymentMethod:payMode,items:items.map(it=>({...it,lineTotal:it.qty*it.price,lineTotalDisplay:fmt(it.qty*it.price)})),subtotal,subtotalDisplay:fmt(subtotal),taxes:$('taxQuebec').checked ? [{name:'GST',rate:Number($('gstRate').value),amount:subtotal*Number($('gstRate').value)/100,display:fmt(subtotal*Number($('gstRate').value)/100)},{name:'QST',rate:Number($('qstRate').value),amount:subtotal*Number($('qstRate').value)/100,display:fmt(subtotal*Number($('qstRate').value)/100)}] : [{name:'TAX',rate:Number($('taxRate').value),amount:total-subtotal,display:fmt(total-subtotal)}],computedTotal:total,totalDisplay:$('overrideTotal').checked?$('overrideTotalAmount').value:fmt(total),totalOverridden:$('overrideTotal').checked});
+    const itemsHtml = items.map(it =>
+      '<div class="r-item"><span class="name">'+ escapeHtml(it.name) +'</span>' +
+      '<span class="qty">'+ (Number.isInteger(it.qty) ? it.qty : it.qty.toFixed(2)) +'</span>' +
+      '<span class="price">'+ escapeHtml(fmt(it.qty*it.price)) +'</span></div>').join('');
+
+    const el = document.createElement('div');
+    el.className = 'receipt';
+    el.innerHTML =
+      '<div class="r-center r-title">'+ escapeHtml(store) +'</div>' +
+      '<div class="r-center r-meta">'+ escapeHtml(addr) +'</div>' +
+      (taxId ? '<div class="r-center r-meta">'+ escapeHtml(taxId) +'</div>' : '') +
+      '<div class="r-line"></div>' +
+      '<div class="r-meta"><span class="r-ticketnum">Receipt # '+ escapeHtml(number) +'</span>&nbsp;&nbsp;&nbsp;<span class="r-ticketdate">'+ dateTime +'</span></div>' +
+      '<div class="r-line"></div>' +
+      '<div>'+ itemsHtml +'</div>' +
+      '<div class="r-line"></div>' +
+      '<div class="r-sub-row r-subtotal-row"><span>Subtotal</span><span>'+ escapeHtml(fmt(subtotal)) +'</span></div>' +
+      taxHtml +
+      '<div class="r-total-row"><span class="r-total-label">TOTAL</span><span class="r-total-amount">'+ totalDisplay +'</span></div>' +
+      '<div class="r-sub-row r-payment-row" style="margin-top:6px;"><span>'+ escapeHtml(payMode) +'</span><span>'+ totalDisplay +'</span></div>' +
+      '<div class="r-barcode"></div>' +
+      '<div class="r-center r-footer">THANK YOU FOR YOUR VISIT<br>Receipt generated for QA testing — non-fiscal</div>';
+
+    applyBaseDefects(el, opts);
+    if(pen.enabled && pen.mode !== 'verso' && pen.text.trim()){
+      el.appendChild(makePenMarkEl(pen, pen.mode === 'bleed'));
+    }
+    return el;
+  }
+
+  // ---------- Pen mark (OCR robustness testing) ----------
+  function getPenSettings(){
+    return {
+      enabled: $('penMarkEnabled').checked,
+      text: $('penMarkText').value || '',
+      mode: $('penMarkMode').value,
+      color: $('penMarkColor').value,
+      position: $('penMarkPosition').value,
+      opacity: parseInt($('penMarkOpacity').value,10) / 100
+    };
+  }
+
+  const PEN_ANCHORS = {
+    'anchor-ticketnum':   {selector:'.r-ticketnum',     mode:'center'},
+    'anchor-date':        {selector:'.r-ticketdate',    mode:'center'},
+    'anchor-subtotal':    {selector:'.r-subtotal-row',  mode:'center'},
+    'anchor-gst':         {selector:'.r-gst-row',       mode:'center'},
+    'anchor-qst':         {selector:'.r-qst-row',       mode:'center'},
+    'anchor-below-taxes': {selector:'.r-tax-last',      mode:'below'},
+    'anchor-total':       {selector:'.r-total-row',     mode:'center'},
+    'anchor-total-label': {selector:'.r-total-label',   mode:'cover'},
+    'anchor-total-amount':{selector:'.r-total-amount',  mode:'cover'},
+    'anchor-below-total': {selector:'.r-total-row',     mode:'below'},
+    'anchor-payment':     {selector:'.r-payment-row',   mode:'center'}
+  };
+
+  // Creates the mark (text/style/rotation); positioning happens once it is laid out.
+  function makePenMarkEl(s, mirrored){
+    const mark = document.createElement('div');
+    mark.className = 'pen-mark' + (mirrored ? ' pen-bleed' : '');
+    mark.textContent = s.text;
+    const tilt = rand(-12, 12).toFixed(1);
+    mark.style.fontSize = rand(15, 20).toFixed(0) + 'px';
+    mark.style.color = s.color;
+    mark.style.opacity = s.opacity.toFixed(2);
+    mark.dataset.tilt = tilt;
+    mark.dataset.mirrored = mirrored ? '1' : '0';
+    mark.style.transform = 'rotate(' + tilt + 'deg)' + (mirrored ? ' scaleX(-1)' : '');
+    return mark;
+  }
+
+  // Snaps the mark onto/below/over a receipt line (anchor-*) or into a rough zone (top/middle/bottom/random).
+  // "cover" anchors also stretch the mark horizontally so it fully hides the target text.
+  function positionPenMark(container, mark, position){
+    let top, left;
+    const anchor = PEN_ANCHORS[position];
+    const target = anchor && container.querySelector(anchor.selector);
+    if(target){
+      left = target.offsetLeft + target.offsetWidth/2 - mark.offsetWidth/2;
+      top = anchor.mode === 'below'
+        ? target.offsetTop + target.offsetHeight + 4
+        : target.offsetTop + target.offsetHeight/2 - mark.offsetHeight/2;
+      if(anchor.mode === 'cover' && mark.offsetWidth > 0){
+        const factor = Math.min(4, Math.max(0.5, (target.offsetWidth + 8) / mark.offsetWidth));
+        const sx = mark.dataset.mirrored === '1' ? -factor : factor;
+        mark.style.transform = 'rotate(' + mark.dataset.tilt + 'deg) scaleX(' + sx.toFixed(2) + ')';
+      }
+    } else {
+      const ranges = { top:[0.08,0.22], bottom:[0.72,0.88], random:[0.10,0.85] };
+      const [a, b] = ranges[position] || [0.40,0.55];
+      top = container.clientHeight*rand(a, b) - mark.offsetHeight/2;
+      left = container.clientWidth*rand(0.12,0.55);
+    }
+    mark.style.top = Math.max(0, top) + 'px';
+    mark.style.left = Math.max(0, left) + 'px';
+  }
+
+  // Global drag handling (one set of listeners for every mark)
+  let drag = null;
+  function point(e){ return e.touches ? e.touches[0] : e; }
+  document.addEventListener('mousedown', startDrag);
+  document.addEventListener('touchstart', startDrag, {passive:false});
+  function startDrag(e){
+    const mark = e.target.closest && e.target.closest('.pen-mark');
+    if(!mark) return;
+    const p = point(e);
+    drag = { mark, x:p.clientX, y:p.clientY, top:parseFloat(mark.style.top)||0, left:parseFloat(mark.style.left)||0 };
+    e.preventDefault();
+  }
+  function moveDrag(e){
+    if(!drag) return;
+    const p = point(e), c = drag.mark.parentElement, m = drag.mark;
+    m.style.left = Math.min(Math.max(0, c.clientWidth - m.offsetWidth), Math.max(0, drag.left + p.clientX - drag.x)) + 'px';
+    m.style.top = Math.min(Math.max(0, c.clientHeight - m.offsetHeight), Math.max(0, drag.top + p.clientY - drag.y)) + 'px';
+  }
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('touchmove', moveDrag, {passive:false});
+  window.addEventListener('mouseup', () => drag = null);
+  window.addEventListener('touchend', () => drag = null);
+
+  function buildVersoPage(s){
+    const el = document.createElement('div');
+    el.className = 'receipt-back';
+    el.innerHTML = '<div class="rb-label">(Back of receipt)</div>';
+    el.appendChild(makePenMarkEl(s, false));
+    return el;
+  }
+
+  // ---------- Defect simulation ----------
+  function applyBaseDefects(el, opts){
+    const intensity = opts.intensity / 100;
+    el.classList.toggle('clean', intensity <= 0);
+    if(intensity <= 0) return;
+    if(opts.skew && random() < 0.7){
+      el.style.transform = 'rotate(' + (rand(-1.4, 1.4) * (0.4 + intensity)).toFixed(2) + 'deg)';
+    }
+    if(opts.curl){
+      el.style.borderRadius = '2px 2px 40px 40px / 2px 2px 12px 12px';
+      el.style.boxShadow = '0 2px 0 var(--paper-shadow), 0 18px 30px rgba(0,0,0,.55)';
+    }
+  }
+
+  const NOISE_URL = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
+
+  // Overlays need real dimensions, so they are painted after insertion.
+  function paintOverlays(el, opts){
+    const intensity = opts.intensity / 100, h = el.offsetHeight, w = el.offsetWidth;
+    if(intensity <= 0) return;
+    const add = (cls, styles) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, styles); el.appendChild(d); };
+
+    if(opts.fade){
+      const n = Math.round(rand(0, 3) * (0.3 + intensity*1.4));
+      for(let i=0;i<n;i++){
+        const bandH = rand(14, 40) * (0.5 + intensity);
+        add('fade-band', { top: rand(0, Math.max(0, h - bandH)) + 'px', height: bandH + 'px', opacity: (0.35 + rand(0,0.4)*intensity).toFixed(2) });
+      }
+    }
+    if(opts.streak){
+      const n = Math.round(rand(0,2) * (0.4 + intensity*1.3));
+      for(let i=0;i<n;i++){
+        add('streak', { left: rand(6, w-10) + 'px', width: rand(3,9) + 'px', opacity: (0.4 + rand(0,0.4)*intensity).toFixed(2) });
+      }
+    }
+    if(opts.noise && intensity > 0){
+      add('noise-layer', { opacity: (0.15 + intensity*0.35).toFixed(2), backgroundImage: NOISE_URL });
+    }
+    // Occasionally fade individual lines (worn print head)
+    if(intensity > 0.2){
+      el.querySelectorAll('.r-item, .r-sub-row, .r-meta, .r-total-row').forEach(line => {
+        if(random() < intensity * 0.35){
+          line.style.opacity = (1 - rand(0.25, 0.6) * intensity).toFixed(2);
+          if(random() < 0.3) line.style.filter = 'blur(0.4px)';
+        }
+      });
+    }
+  }
+
+  // ---------- Generation ----------
+  const roll = $('roll'), statusLine = $('statusLine');
+
+  function currentOptions(){
+    return {
+      intensity: parseInt($('defectIntensity').value,10),
+      fade: $('optFade').checked, streak: $('optStreak').checked, noise: $('optNoise').checked,
+      skew: $('optSkew').checked, curl: $('optCurl').checked
+    };
+  }
+
+  function addPage(el){
+    const page = document.createElement('div'), wrap = document.createElement('div');
+    page.className = 'print-page';
+    wrap.className = 'rotate-wrap';
+    wrap.appendChild(el);
+    page.appendChild(wrap);
+    roll.appendChild(page);
+  }
+
+  function generateRoll(){
+    random = seededRandom($('receiptSeed').value); drawIndex=0; expected=[];
+    roll.innerHTML = '';
+    const count = Math.min(200, Math.max(1, parseInt($('ticketCount').value,10) || 1));
+    const manualItems = getManualItems();
+    const opts = currentOptions(), pen = getPenSettings();
+    manifest = {seed:$('receiptSeed').value,referenceDate:$('ticketDateTime').value,defects:opts,pen,defectDraw:0};
+    const vary = $('varyTickets').checked;
+    const receipts = [];
+    let dateOffsetMin = 0;
+
+    for(let i=0;i<count;i++){
+      let items;
+      if(!manualItems.length) items = pickRandomItems(Math.round(rand(2, 7)));
+      else if(vary && i > 0) items = pickRandomItems(Math.max(1, manualItems.length + Math.round(rand(-1, 2))));
+      else items = manualItems;
+      if(vary && i > 0) dateOffsetMin += Math.round(rand(1, 9));
+
+      const el = buildReceipt(items, opts, i, vary ? dateOffsetMin : 0, pen);
+      addPage(el);
+      receipts.push(el);
+      if(pen.enabled && pen.mode === 'verso' && pen.text.trim()){ const back=buildVersoPage(pen); back.classList.toggle('clean',opts.intensity<=0); addPage(back); }
+    }
+
+    requestAnimationFrame(() => {
+      receipts.forEach(el => paintOverlays(el, opts));
+      roll.querySelectorAll('.pen-mark').forEach(m => positionPenMark(m.parentElement, m, pen.position));
+      updateRotationLayout();
+      statusLine.textContent = count + ' receipt(s) generated — defect intensity ' + opts.intensity + '%.';
+    });
+  }
+
+  function reshuffleDefectsOnly(){
+    random = seededRandom($('receiptSeed').value + ':defects:' + (++drawIndex));
+    const opts = currentOptions();
+    manifest.defects=opts; manifest.defectDraw=drawIndex; manifest.defectSeed=$('receiptSeed').value;
+    roll.querySelectorAll('.receipt-back').forEach(el=>el.classList.toggle('clean',opts.intensity<=0));
+    const receipts = roll.querySelectorAll('.receipt');
+    receipts.forEach(el => {
+      el.querySelectorAll('.fade-band, .streak, .noise-layer').forEach(n => n.remove());
+      el.style.transform = el.style.borderRadius = el.style.boxShadow = '';
+      el.querySelectorAll('.r-item, .r-sub-row, .r-meta, .r-total-row').forEach(l => { l.style.opacity = l.style.filter = ''; });
+      applyBaseDefects(el, opts);
+    });
+    requestAnimationFrame(() => {
+      receipts.forEach(el => paintOverlays(el, opts));
+      statusLine.textContent = 'New defect draw applied (' + opts.intensity + '%).';
+    });
+  }
+
+  // ---------- Print / export rotation ----------
+  // Reserve the rotated bounding box (so rotated receipts don't overlap) and shrink to fit the page if needed.
+  const PAGE_MAX_W = 700, PAGE_MAX_H = 860; // approx. printable area in px (A4/Letter, 96 dpi)
+  function updateRotationLayout(){
+    const rad = (parseFloat($('printAngle').value) || 0) * Math.PI / 180;
+    const c = Math.abs(Math.cos(rad)), s = Math.abs(Math.sin(rad));
+    document.querySelectorAll('.rotate-wrap').forEach(wrap => {
+      const el = wrap.firstElementChild;
+      const w = el && el.offsetWidth, h = el && el.offsetHeight;
+      if(!w || !h) return;
+      const W = w*c + h*s, H = w*s + h*c;
+      const k = Math.min(1, PAGE_MAX_W / W, PAGE_MAX_H / H);
+      wrap.style.setProperty('--rot-scale', k.toFixed(4));
+      wrap.style.setProperty('--rot-mx', ((W*k - w)/2).toFixed(1) + 'px');
+      wrap.style.setProperty('--rot-my', ((H*k - h)/2).toFixed(1) + 'px');
+    });
+  }
+  function setPrintAngle(deg){
+    document.documentElement.style.setProperty('--print-angle', deg + 'deg');
+    updateRotationLayout();
+  }
+
+  // ---------- Wiring ----------
+  $('ticketDateTime').value = nowForDatetimeLocal();
+  $('currencySymbol').addEventListener('change', function(){ $('customCurrencyWrap').hidden = this.value !== 'custom'; });
+  toggle('overrideTotal', 'overrideTotalWrap');
+  toggle('penMarkEnabled', 'penMarkOptions');
+  $('taxQuebec').addEventListener('change', function(){
+    $('quebecTaxRow').hidden = !this.checked;
+    $('singleTaxWrap').hidden = this.checked;
+  });
+  $('penMarkOpacity').addEventListener('input', function(){ $('penMarkOpacityVal').textContent = this.value + '%'; });
+  $('defectIntensity').addEventListener('input', function(){ $('defectVal').textContent = this.value + '%'; });
+  $('printAngle').addEventListener('input', function(){
+    $('printAngleVal').textContent = this.value + '°';
+    setPrintAngle(this.value);
+  });
+  $('applyAngleOnScreen').addEventListener('change', function(){ roll.classList.toggle('roll-rotate-screen', this.checked); });
+  $('autoGenItemsBtn').addEventListener('click', () => {
+    random = seededRandom($('receiptSeed').value + ':items');
+    const n = Math.min(40, Math.max(1, parseInt($('autoItemCount').value,10) || 1));
+    itemsWrap.innerHTML = '';
+    pickRandomItems(n).forEach(it => addItemRow(it.name, it.qty, it.price));
+  });
+  window.addEventListener('beforeprint', updateRotationLayout);
+
+  $('generateBtn').addEventListener('click', generateRoll);
+  $('reshuffleBtn').addEventListener('click', reshuffleDefectsOnly);
+  $('printBtn').addEventListener('click', () => window.print());
+
+  $('receiptJsonBtn').addEventListener('click', () => saveJson('receipt_expected.json',{type:'synthetic-receipts',...manifest,records:expected}));
+  $('downloadHtmlBtn').addEventListener('click', () => {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelector('.panel').remove();
+    doc.querySelectorAll('script').forEach(s => s.remove());
+    doc.style.setProperty('--print-angle', $('printAngle').value + 'deg');
+    const clonedRoll = doc.querySelector('.roll');
+    clonedRoll.classList.add('roll-rotate-screen');
+    clonedRoll.style.margin = '80px auto'; // breathing room so a tilted roll isn't clipped
+    const url = URL.createObjectURL(new Blob(['<!DOCTYPE html>' + doc.outerHTML], {type:'text/html'}));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'receipt_' + stamp(new Date()) + '.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  setPrintAngle($('printAngle').value);
+  generateRoll();
+})();
+</script>
+</template>
+
+</body>
+</html>
