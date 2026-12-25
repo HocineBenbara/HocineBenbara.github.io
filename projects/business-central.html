@@ -10,7 +10,9 @@
 <style>
 main{position:relative;max-width:1120px;margin:auto;padding:7rem 5% 4rem;font:14px/1.7 'JetBrains Mono',monospace}
 h1,h2,strong{font-family:Syne,sans-serif;line-height:1.12}
-h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h1{font-size:clamp(1.8rem,9.6vw,5.5rem);font-weight:700;margin:10px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;margin-top:.25em;font-size:clamp(1.1rem,5.6vw,3rem);font-weight:600;letter-spacing:-.03em;color:var(--accent)}
+[data-theme=light] h1 span{color:#006944}
 h2{font-size:1.5rem;margin:12px 0 18px}
 p{max-width:80ch;margin:14px 0}
 main a{color:var(--accent);text-underline-offset:4px}
@@ -41,8 +43,8 @@ main .link-btn{font-size:12px;padding:10px 14px}
 <div class="nav-controls"><button class="ctrl-btn" id="language">FR</button><button class="ctrl-btn" id="theme" aria-label="Theme">☀</button></div></nav>
 <main>
 <a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
-<div class="kicker" style="margin-top:32px">Microsoft Dynamics 365 · Business Central</div>
-<h1>Playwright vs Selenium</h1>
+<div class="kicker" style="margin-top:32px">Microsoft Dynamics 365</div>
+<h1>Business Central <span>Playwright vs Selenium</span></h1>
 <p><span class="en">I built two C# suites to compare how Playwright and Selenium handle the same 62 business scenarios in Chrome. The tests follow orders from customer selection to shipment and invoice verification. Both suites support English and Canadian French.</span><span class="fr">J’ai développé deux suites C# pour comparer Playwright et Selenium sur les mêmes 62 scénarios métier dans Chrome. Les tests suivent les commandes du choix du client à la vérification des expéditions et des factures. Les deux suites prennent en charge le français canadien et l’anglais.</span></p>
 <div class="flex"><span class="tag">C#</span><span class="tag">.NET 9</span><span class="tag">NUnit</span><span class="tag">Page Object Model</span><span class="tag">GitHub Pages</span></div>
 <div class="stats"><div class="box"><strong>62</strong><span class="en">Shared scenarios</span><span class="fr">Scénarios communs</span></div>
