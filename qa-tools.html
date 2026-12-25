@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hocine Benbara – Spécialiste en qualité logicielle. Automatisation des tests ERP sur Dynamics 365 Business Central, SAP S/4HANA, Oracle JD Edwards, Odoo 19 et ERPNext 16 avec Playwright, Selenium, Postman et k6. Tests web avec Cypress.">
+  <meta name="author" content="Hocine Benbara">
+  <title>Outils QA · Hocine Benbara</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outils QA · Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/qa-tools.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
+
+  <!-- ═══ RESTAURATION IMMÉDIATE DES PRÉFÉRENCES (avant le rendu) ═══ -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'dark';
+      var l = localStorage.getItem('lang')  || 'en';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-lang',  l);
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=portfolio-pages">
+
+  <link rel="stylesheet" href="css/scroll-top.css">
+  <script defer src="js/scroll-top.js"></script>
+  <script defer src="js/menu.js"></script>
+</head>
+<body class="subpage">
+
+<div class="grid-bg"></div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="index.html">// hocine.benbara</a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="guide.html">Guide</a></li>
+    <li><a href="side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="trailhead.html">Trailhead</a></li>
+    <li><a href="articles/index.html">Articles</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl-btn" id="langBtn" onclick="toggleLang()" title="Switch language">FR</button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☀</button>
+  </div>
+</nav>
+
+<main>
+<section id="qa-tools" class="section">
+  <div class="section-header reveal">
+    <h1 class="section-title">
+      <span class="en">QA Tools</span>
+      <span class="fr">Outils QA</span>
+    </h1>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="side-grid">
+    <div class="side-card reveal">
+      <img class="side-card-icon" src="assets/link-vault.png" width="36" height="36" alt="">
+      <div class="side-card-type"><span class="en">Chrome extension</span><span class="fr">Extension Chrome</span></div>
+      <h3 class="side-card-title">Link Vault</h3>
+      <p class="side-card-desc">
+        <span class="en">Organize bookmarks into folders with a Chrome extension.</span>
+        <span class="fr">Organiser ses favoris dans des dossiers avec une extension Chrome.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">JavaScript</span>
+        <span class="tag blue">Chrome</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/link-vault" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Link Vault">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <img class="side-card-icon" src="assets/isobrowser.svg" width="36" height="36" alt="">
+      <div class="side-card-type"><span class="en">Multi-user testing</span><span class="fr">Tests multi-utilisateurs</span></div>
+      <h3 class="side-card-title">IsoBrowser</h3>
+      <p class="side-card-desc">
+        <span class="en">Isolate browser sessions to test multiple accounts in parallel.</span>
+        <span class="fr">Isoler les sessions du navigateur pour tester plusieurs comptes en parallèle.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">Windows</span>
+        <span class="tag blue">Batch</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="qa-tools/isobrowser/" class="link-btn link-btn-primary" target="_blank" rel="noopener noreferrer">
+          <span class="en">↗ Watch the demo</span><span class="fr">↗ Voir la démo</span>
+        </a>
+        <a href="https://github.com/HocineBenbara/IsoBrowser-Browser-Session-Isolation-Tool-for-QA-Engineers" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · IsoBrowser">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">🧾</div>
+      <div class="side-card-type"><span class="en">Test data</span><span class="fr">Données de test</span></div>
+      <h3 class="side-card-title">QA Billing Document Generator</h3>
+      <p class="side-card-desc">
+        <span class="en">Generate synthetic invoices and receipts for testing.</span>
+        <span class="fr">Générer des factures et des reçus fictifs pour les tests.</span>
+      </p>
+      <div class="project-stack">
+        <span class="tag blue">HTML</span>
+        <span class="tag blue">PDF</span>
+        <span class="tag blue">OCR</span>
+      </div>
+      <div class="project-links" style="margin-top:auto">
+        <a href="qa-tools/billing/" class="link-btn link-btn-primary" target="_blank" rel="noopener noreferrer">
+          <span class="en">↗ Open generator</span><span class="fr">↗ Ouvrir le générateur</span>
+        </a>
+        <a href="https://github.com/HocineBenbara/QA-Billing-Document-Generator" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · QA Billing Document Generator">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">📸</div>
+      <div class="side-card-type"><span class="en">Test documentation</span><span class="fr">Documentation des tests</span></div>
+      <h3 class="side-card-title">QA Evidence Studio</h3>
+      <p class="side-card-desc">
+        <span class="en">Collect evidence from software test runs.</span>
+        <span class="fr">Rassembler les preuves d’exécution des tests logiciels.</span>
+      </p>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/QA-Evidence-Studio." class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · QA Evidence Studio">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="side-card reveal">
+      <div class="side-card-icon" aria-hidden="true">🔎</div>
+      <div class="side-card-type"><span class="en">Failure analysis</span><span class="fr">Analyse des échecs</span></div>
+      <h3 class="side-card-title">Test Failure Analyzer</h3>
+      <p class="side-card-desc">
+        <span class="en">Analyze failed tests to help diagnose problems.</span>
+        <span class="fr">Analyser les échecs de tests pour faciliter le diagnostic.</span>
+      </p>
+      <div class="project-links" style="margin-top:auto">
+        <a href="https://github.com/HocineBenbara/Test-Failure-Analyzer" class="link-btn link-btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Test Failure Analyzer">↗ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    Hocine Benbara &nbsp;·&nbsp;
+    <span class="en">Software Quality Specialist</span><span class="fr">Spécialiste en qualité logicielle</span>
+    &nbsp;·&nbsp;
+    <span class="en">Built with <span>♥</span></span><span class="fr">Fait avec <span>♥</span></span>
+    &nbsp;·&nbsp; 2026
+  </p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

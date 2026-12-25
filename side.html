@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hocine Benbara – Spécialiste en qualité logicielle. Automatisation des tests ERP sur Dynamics 365 Business Central, SAP S/4HANA, Oracle JD Edwards, Odoo 19 et ERPNext 16 avec Playwright, Selenium, Postman et k6. Tests web avec Cypress.">
+  <meta name="author" content="Hocine Benbara">
+  <title>Applications · Hocine Benbara</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Applications · Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/side.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
+
+  <!-- ═══ RESTAURATION IMMÉDIATE DES PRÉFÉRENCES (avant le rendu) ═══ -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'dark';
+      var l = localStorage.getItem('lang')  || 'en';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-lang',  l);
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=portfolio-pages">
+
+  <link rel="stylesheet" href="css/scroll-top.css">
+  <script defer src="js/scroll-top.js"></script>
+  <script defer src="js/menu.js"></script>
+</head>
+<body class="subpage">
+
+<div class="grid-bg"></div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="index.html">// hocine.benbara</a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="guide.html">Guide</a></li>
+    <li><a href="side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="trailhead.html">Trailhead</a></li>
+    <li><a href="articles/index.html">Articles</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl-btn" id="langBtn" onclick="toggleLang()" title="Switch language">FR</button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☀</button>
+  </div>
+</nav>
+
+<main>
+<section id="side" class="section">
+  <div class="section-header reveal">
+    <h1 class="section-title">
+      <span class="en">Side Projects</span>
+      <span class="fr">Projets personnels</span>
+    </h1>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="side-grid">
+
+    <!-- WeatherApp -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">🌦️</div>
+      <div class="side-card-type"><span class="en">Web App · JavaScript · Open-Meteo API</span><span class="fr">Appli Web · JavaScript · API Open-Meteo</span></div>
+      <h3 class="side-card-title">WeatherApp</h3>
+      <p class="side-card-desc">
+        <span class="en">Full-featured weather app with real-time data, 15-day forecasts, hourly breakdown,
+        UV index, air quality, pollen levels, geolocation, city search, auto-refresh every 10 minutes,
+        °C/°F toggle, dark mode and lifestyle tips.</span>
+        <span class="fr">Application météo complète avec données en temps réel, prévisions sur 15 jours,
+        détail horaire, indice UV, qualité de l'air, taux de pollen, géolocalisation, recherche de ville,
+        rafraîchissement automatique toutes les 10 minutes, bascule °C/°F, mode sombre et conseils quotidiens.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">JavaScript</span>
+        <span class="tag blue">Open-Meteo API</span>
+        <span class="tag"><span class="en">Geolocation</span><span class="fr">Géolocalisation</span></span>
+        <span class="tag">PWA-ready</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://hocine.ca/WeatherApp/" class="link-btn link-btn-primary" target="_blank" rel="noopener noreferrer">
+          <span class="en">↗ Open WeatherApp</span><span class="fr">↗ Ouvrir WeatherApp</span>
+        </a>
+        <a href="https://github.com/HocineBenbara/WeatherApp" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- FlowBoard -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">📋</div>
+      <div class="side-card-type">
+        <span class="en">Desktop App · C# · WPF</span>
+        <span class="fr">Application Bureau · C# · WPF</span>
+      </div>
+      <h3 class="side-card-title">FlowBoard</h3>
+      <p class="side-card-desc">
+        <span class="en">Windows productivity app designed to manage projects and tasks efficiently.
+        Features a clean and intuitive interface, fast performance and a secure local experience
+        with a convenient Windows installer.</span>
+        <span class="fr">Application Windows conçue pour gérer efficacement les projets et les tâches.
+        Elle propose une interface simple et intuitive, des performances rapides
+        ainsi qu'une expérience sécurisée avec un installeur Windows pratique.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">C#</span>
+        <span class="tag blue">WPF</span>
+        <span class="tag">Task Management</span>
+        <span class="tag">Windows Installer</span>
+        <span class="tag">Desktop App</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://github.com/HocineBenbara/FlowBoard" class="link-btn link-btn-primary" target="_blank">
+          <span class="en">↗ View Project</span><span class="fr">↗ Voir le projet</span>
+        </a>
+        <a href="https://github.com/HocineBenbara/FlowBoard" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- SmartVideoInspector -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">🎬</div>
+      <div class="side-card-type">
+        <span class="en">Desktop App · Python · Video Analysis</span>
+        <span class="fr">Application bureau · Python · Analyse vidéo</span>
+      </div>
+      <h3 class="side-card-title">SmartVideoInspector</h3>
+      <p class="side-card-desc">
+        <span class="en">Python-based desktop tool for video analysis and inspection. Extracts frames,
+        analyzes metadata and provides visual insights from video files — useful for QA
+        validation of video content and media pipelines.</span>
+        <span class="fr">Outil bureau en Python pour l'analyse et l'inspection de vidéos. Extrait des
+        frames, analyse les métadonnées et fournit des insights visuels — utile pour la
+        validation QA de contenus vidéo et de pipelines média.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">Python</span>
+        <span class="tag blue">Video Analysis</span>
+        <span class="tag">Frame Extraction</span>
+        <span class="tag">Desktop App</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://github.com/HocineBenbara/SmartVideoInspector" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- QATraker -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">🐞</div>
+      <div class="side-card-type">
+        <span class="en">Web App · Bug Tracking · QA Tool</span>
+        <span class="fr">Appli Web · Suivi de bugs · Outil QA</span>
+      </div>
+      <h3 class="side-card-title">QATraker</h3>
+      <p class="side-card-desc">
+        <span class="en">Custom bug and test tracking application tailored for QA workflows.
+        Designed to log defects, track test execution status and manage QA
+        reporting without depending on third-party tools like Jira.</span>
+        <span class="fr">Application de suivi de bugs et de tests conçue pour les workflows QA.
+        Permet d'enregistrer des défauts, suivre l'état des exécutions et gérer
+        les rapports QA sans dépendre d'outils tiers comme Jira.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">Bug Tracking</span>
+        <span class="tag blue">QA Workflow</span>
+        <span class="tag">Test Management</span>
+        <span class="tag">Reporting</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://github.com/HocineBenbara/QATraker" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- xpath-finder-pro -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">🔍</div>
+      <div class="side-card-type">
+        <span class="en">Browser Extension · JavaScript · QA Utility</span>
+        <span class="fr">Extension navigateur · JavaScript · Outil QA</span>
+      </div>
+      <h3 class="side-card-title">XPath Finder Pro</h3>
+      <p class="side-card-desc">
+        <span class="en">Browser extension that generates reliable XPath selectors for any element
+        on a page with a single click. Built specifically for test automation engineers
+        who need stable, readable locators for Playwright, Selenium or FlaUI.</span>
+        <span class="fr">Extension navigateur qui génère des sélecteurs XPath fiables pour n'importe
+        quel élément d'une page en un clic. Conçu pour les ingénieurs en automatisation
+        qui ont besoin de localisateurs stables pour Playwright, Selenium ou FlaUI.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">JavaScript</span>
+        <span class="tag blue">Browser Extension</span>
+        <span class="tag">XPath</span>
+        <span class="tag">Test Automation</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://github.com/HocineBenbara/xpath-finder-pro" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- ShareRide -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">🚗</div>
+      <div class="side-card-type">
+        <span class="en">Web App · Full Stack · Carpooling</span>
+        <span class="fr">Appli Web · Full Stack · Covoiturage</span>
+      </div>
+      <h3 class="side-card-title">ShareRide</h3>
+      <p class="side-card-desc">
+        <span class="en">Full-stack carpooling web application that connects drivers and passengers
+        for shared rides. Includes user accounts, ride creation and search, booking
+        management and a clean responsive interface.</span>
+        <span class="fr">Application web de covoiturage full-stack qui connecte conducteurs et passagers.
+        Comprend la gestion des comptes, la création et recherche de trajets, la réservation
+        et une interface responsive soignée.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">Full Stack</span>
+        <span class="tag blue">Carpooling</span>
+        <span class="tag">User Management</span>
+        <span class="tag">Responsive</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://github.com/HocineBenbara/ShareRide-main" class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+<!-- ══════════════════════════════════════════════════
+                 Web Radio Android
+══════════════════════════════════════════════════ -->
+
+    <!-- Web Radio Android -->
+    <div class="side-card reveal">
+      <div class="side-card-icon">📻</div>
+      <div class="side-card-type">
+        <span class="en">Android App · Java · Streaming</span>
+        <span class="fr">Application Android · Java · Streaming</span>
+      </div>
+      <h3 class="side-card-title">Web Radio</h3>
+      <p class="side-card-desc">
+        <span class="en">Native Android radio streaming app with worldwide station search
+        via Radio-Browser API, audio recording, sleep timer, radio alarm,
+        dark mode, home screen widget and custom station management.</span>
+        <span class="fr">Application Android native de streaming radio avec recherche
+        mondiale via l'API Radio-Browser, enregistrement audio, minuterie de sommeil,
+        réveil radio, mode sombre, widget écran d'accueil et gestion de stations
+        personnalisées.</span>
+      </p>
+      <div class="project-stack" style="margin-bottom:0">
+        <span class="tag blue">Android · Java</span>
+        <span class="tag blue">ExoPlayer</span>
+        <span class="tag">Audio Recording</span>
+        <span class="tag">Radio-Browser API</span>
+        <span class="tag">Material Design</span>
+      </div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="https://hocine.ca/WebRadio/" class="link-btn link-btn-primary" target="_blank" rel="noopener noreferrer">
+          <span class="en">↗ Open Web Radio</span><span class="fr">↗ Ouvrir Web Radio</span>
+        </a>
+        <a href="https://github.com/HocineBenbara/web-radio-android"
+           class="link-btn link-btn-secondary" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    Hocine Benbara &nbsp;·&nbsp;
+    <span class="en">Software Quality Specialist</span><span class="fr">Spécialiste en qualité logicielle</span>
+    &nbsp;·&nbsp;
+    <span class="en">Built with <span>♥</span></span><span class="fr">Fait avec <span>♥</span></span>
+    &nbsp;·&nbsp; 2026
+  </p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

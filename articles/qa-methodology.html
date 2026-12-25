@@ -6,6 +6,14 @@
   <meta name="description" content="Approche QA Senior : analyse, préparation, exécution, gestion des anomalies, automatisation et intégration Agile.">
   <meta name="author" content="Hocine Benbara">
   <title>Assurance Qualité Logicielle — Hocine Benbara</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Assurance Qualité Logicielle — Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/articles/qa-methodology.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -101,13 +109,26 @@
   </style>
   <link rel="stylesheet" href="../css/scroll-top.css">
   <script defer src="../js/scroll-top.js"></script>
+  <script defer src="../js/menu.js"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
 
-<nav>
+<nav class="detail-nav">
   <a href="../index.html" class="nav-logo">// hocine.benbara</a>
-  <a href="../index.html#articles" class="nav-back">← <span class="en">Articles</span><span class="fr">Articles</span></a>
+  <a href="index.html" class="nav-back">← <span class="en">Articles</span><span class="fr">Articles</span></a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="../about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="../skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="../projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="../guide.html">Guide</a></li>
+    <li><a href="../side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="../qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="../trailhead.html">Trailhead</a></li>
+    <li><a href="../articles/index.html">Articles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
   <div class="nav-controls">
     <button class="ctrl-btn" id="langBtn" onclick="toggleLang()">FR</button>
     <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
@@ -315,8 +336,33 @@
     </section>
   </div>
 
+  <section id="contact" class="section">
+  <div class="section-header">
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <h2 class="contact-title">
+      <span class="en">Available to Help</span>
+      <span class="fr">Disponible pour vous aider</span>
+    </h2>
+    <p class="contact-subtitle">
+      <span class="en">Need a hand with QA? I'm happy to help with test strategy, test automation (Playwright, Cypress, Selenium, FlaUI), API testing or CI/CD integration. Feel free to reach out.</span>
+      <span class="fr">Besoin d'un coup de main en QA ? Je suis disponible pour aider sur la stratégie de tests, l'automatisation (Playwright, Cypress, Selenium, FlaUI), les tests d'API ou l'intégration CI/CD. N'hésitez pas à me contacter.</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:contact@hocine.ca" class="btn-primary" onclick="if (window.openMailModal) openMailModal(event)">
+        ✉ contact@hocine.ca
+      </a>
+      <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
+      <a href="https://www.linkedin.com/in/hocine-benbara-949aa5269/" class="btn-outline" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+    </div>
+  </div>
+</section>
+<script src="../js/contact.js"></script>
   <footer class="article-footer reveal">
-    <a href="../index.html#articles" class="footer-back">
+    <a href="index.html" class="footer-back">
       ← <span class="en">Back to articles</span><span class="fr">Retour aux articles</span>
     </a>
     <div class="footer-sig">Hocine Benbara · <span>2025</span></div>

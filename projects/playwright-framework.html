@@ -6,6 +6,14 @@
   <meta name="description" content="Playwright Web Test Framework – TypeScript, POM, Zephyr Scale, GitHub Actions.">
   <meta name="author" content="Hocine Benbara">
   <title>Playwright Framework – Hocine Benbara</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Playwright Framework – Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/projects/playwright-framework.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
@@ -50,12 +58,25 @@
   </style>
   <link rel="stylesheet" href="../css/scroll-top.css">
   <script defer src="../js/scroll-top.js"></script>
+  <script defer src="../js/menu.js"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
-<nav>
+<nav class="detail-nav">
   <a href="../index.html" class="nav-logo">// hocine.benbara</a>
   <a href="index.html" class="nav-back">← <span class="en">Projects</span><span class="fr">Projets</span></a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="../about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="../skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="../projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="../guide.html">Guide</a></li>
+    <li><a href="../side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="../qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="../trailhead.html">Trailhead</a></li>
+    <li><a href="../articles/index.html">Articles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
   <div class="nav-controls">
     <button class="ctrl-btn" id="langBtn"  onclick="toggleLang()">FR</button>
     <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
@@ -233,21 +254,176 @@
       </div>
     </section>
 
+    <h2><span class="en">Code samples</span><span class="fr">Exemples de code</span></h2>
+      <div class="project-visual">
+        <pre class="code-preview"><code><span class="cm">// fixtures/baseTest.ts</span>
+<span class="kw">import</span> { test <span class="kw">as</span> base } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+<span class="kw">import</span> { <span class="cls">LoginPage</span> } <span class="kw">from</span> <span class="str">'../pages/LoginPage'</span>;
+
+<span class="kw">export const</span> test = base.<span class="fn">extend</span>({
+  <span class="fn">loginPage</span>: <span class="kw">async</span> ({ page }, use) <span class="op">=&gt;</span> {
+    <span class="kw">const</span> lp = <span class="kw">new</span> <span class="cls">LoginPage</span>(page);
+    <span class="kw">await</span> <span class="fn">use</span>(lp);
+  },
+});</code></pre>
+      </div>
+  <div id="pw-code" class="code-block reveal" style="margin-top:2.5rem">
+    <div class="code-tabs">
+      <button class="code-tab active" onclick="switchTab(this,'tab-basetest')">baseTest.ts</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-loginpage')">LoginPage.ts</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-locators')">login.locators.ts</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-spec')">login.spec.ts</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-pwconfig')">playwright.config.ts</button>
+    </div>
+
+    <div id="tab-basetest" class="code-content active"><pre>
+<span class="kw">import</span> { test <span class="kw">as</span> base, <span class="cls">Page</span> } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+<span class="kw">import</span> { <span class="cls">LoginPage</span> } <span class="kw">from</span> <span class="str">'../pages/LoginPage'</span>;
+
+<span class="kw">type</span> <span class="cls">Fixtures</span> = {
+  loginPage: <span class="cls">LoginPage</span>;
+};
+
+<span class="kw">export const</span> test = base.<span class="fn">extend</span>&lt;<span class="cls">Fixtures</span>&gt;({
+  <span class="fn">loginPage</span>: <span class="kw">async</span> ({ page }: { page: <span class="cls">Page</span> }, use) <span class="op">=&gt;</span> {
+    <span class="kw">const</span> loginPage = <span class="kw">new</span> <span class="cls">LoginPage</span>(page);
+    <span class="kw">await</span> <span class="fn">use</span>(loginPage);
+  },
+});
+
+<span class="kw">export const</span> expect = test.expect;
+</pre></div>
+
+    <div id="tab-loginpage" class="code-content"><pre>
+<span class="kw">import</span> { <span class="cls">Page</span> } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+<span class="kw">import</span> { <span class="cls">BasePage</span> } <span class="kw">from</span> <span class="str">'./BasePage'</span>;
+<span class="kw">import</span> { loginLocators } <span class="kw">from</span> <span class="str">'../locators/login.locators'</span>;
+
+<span class="kw">export class</span> <span class="cls">LoginPage</span> <span class="kw">extends</span> <span class="cls">BasePage</span> {
+
+  <span class="kw">async</span> <span class="fn">gotoLoginPage</span>() {
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">goto</span>(<span class="str">'/'</span>);
+  }
+
+  <span class="kw">async</span> <span class="fn">fillUsername</span>(username: <span class="cls">string</span>) {
+    <span class="kw">await</span> <span class="kw">this</span>.page.<span class="fn">fill</span>(loginLocators.usernameInput, username);
+  }
+
+  <span class="kw">async</span> <span class="fn">fillPassword</span>(password: <span class="cls">string</span>) {
+    <span class="kw">await</span> <span class="kw">this</span>.page.<span class="fn">fill</span>(loginLocators.passwordInput, password);
+  }
+
+  <span class="kw">async</span> <span class="fn">clickLogin</span>() {
+    <span class="kw">await</span> <span class="kw">this</span>.page.<span class="fn">click</span>(loginLocators.loginButton);
+  }
+
+  <span class="kw">async</span> <span class="fn">login</span>(username: <span class="cls">string</span>, password: <span class="cls">string</span>) {
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">gotoLoginPage</span>();
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">fillUsername</span>(username);
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">fillPassword</span>(password);
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">clickLogin</span>();
+  }
+}
+</pre></div>
+
+    <div id="tab-locators" class="code-content"><pre>
+<span class="kw">export const</span> loginLocators = {
+  <span class="cm">// Login form</span>
+  usernameInput: <span class="str">'[data-test-qa-id="txtUserName"]'</span>,
+  passwordInput: <span class="str">'[data-test-qa-id="txtPassword"]'</span>,
+  loginButton:   <span class="str">'[data-test-qa-id="btnLogin"]'</span>,
+
+  <span class="cm">// Logout</span>
+  accountIcon:      <span class="str">'span[role="presentation"].icon-user4'</span>,
+  logoutButton:     <span class="str">'div.content.MuiBox-root:has-text(/Se déconnecter|Logout/)'</span>,
+  logoutButtonAlt1: <span class="str">'text=/Se déconnecter|Logout/'</span>,
+  logoutButtonAlt2: <span class="str">'div:has-text(/Se déconnecter|Logout/)'</span>,
+
+  <span class="cm">// Feedback</span>
+  errorMessage:     <span class="str">'.error-message'</span>,
+  successIndicator: <span class="str">'.welcome-message'</span>,
+};
+</pre></div>
+
+    <div id="tab-spec" class="code-content"><pre>
+<span class="kw">import</span> { test } <span class="kw">from</span> <span class="str">'../../fixtures/baseTest'</span>;
+<span class="kw">import</span> testData <span class="kw">from</span> <span class="str">'../../data/testData.json'</span>;
+
+test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, () <span class="op">=&gt;</span> {
+
+  <span class="fn">test</span>(<span class="str">'Login avec identifiants valides'</span>, <span class="kw">async</span> ({ loginPage }) <span class="op">=&gt;</span> {
+    <span class="cm">// Arrange</span>
+    <span class="kw">await</span> loginPage.<span class="fn">gotoLoginPage</span>();
+
+    <span class="cm">// Act</span>
+    <span class="kw">await</span> loginPage.<span class="fn">fillUsername</span>(testData.validUser.username);
+    <span class="kw">await</span> loginPage.<span class="fn">fillPassword</span>(testData.validUser.password);
+    <span class="kw">await</span> loginPage.<span class="fn">clickLogin</span>();
+
+    <span class="cm">// Assert</span>
+    <span class="kw">await</span> loginPage.getPage.<span class="fn">waitForLoadState</span>(<span class="str">'networkidle'</span>);
+  });
+
+  <span class="fn">test</span>(<span class="str">'Login avec mauvais mot de passe – affiche erreur'</span>, <span class="kw">async</span> ({ loginPage }) <span class="op">=&gt;</span> {
+    <span class="kw">await</span> loginPage.<span class="fn">login</span>(testData.validUser.username, <span class="str">'wrong_password'</span>);
+    <span class="cm">// Assert: error message visible</span>
+  });
+
+});
+</pre></div>
+
+    <div id="tab-pwconfig" class="code-content"><pre>
+<span class="kw">import</span> { <span class="fn">defineConfig</span>, devices } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+
+<span class="kw">export default</span> <span class="fn">defineConfig</span>({
+  reporter: [[<span class="str">'html'</span>, { outputFolder: <span class="str">'playwright-report'</span>, open: <span class="str">'always'</span> }]],
+  testDir: <span class="str">'./tests'</span>,
+  timeout: <span class="num">30</span> * <span class="num">1000</span>,
+  use: {
+    headless: <span class="kw">false</span>,
+    baseURL: process.env.<span class="cls">BASE_URL</span>,
+    screenshot: <span class="str">'only-on-failure'</span>,
+  },
+  projects: [{
+    name: <span class="str">'chromium'</span>,
+    use: { ...devices[<span class="str">'Desktop Chrome'</span>] },
+  }],
+});
+</pre></div>
+  </div><!-- /pw-code -->
   </div>
 
+  <section id="contact" class="section">
+  <div class="section-header">
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <h2 class="contact-title">
+      <span class="en">Available to Help</span>
+      <span class="fr">Disponible pour vous aider</span>
+    </h2>
+    <p class="contact-subtitle">
+      <span class="en">Need a hand with QA? I'm happy to help with test strategy, test automation (Playwright, Cypress, Selenium, FlaUI), API testing or CI/CD integration. Feel free to reach out.</span>
+      <span class="fr">Besoin d'un coup de main en QA ? Je suis disponible pour aider sur la stratégie de tests, l'automatisation (Playwright, Cypress, Selenium, FlaUI), les tests d'API ou l'intégration CI/CD. N'hésitez pas à me contacter.</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:contact@hocine.ca" class="btn-primary" onclick="if (window.openMailModal) openMailModal(event)">
+        ✉ contact@hocine.ca
+      </a>
+      <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
+      <a href="https://www.linkedin.com/in/hocine-benbara-949aa5269/" class="btn-outline" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+    </div>
+  </div>
+</section>
+<script src="../js/contact.js"></script>
   <footer class="proj-footer reveal">
     <a href="index.html" class="footer-back">← <span class="en">All Projects</span><span class="fr">Tous les projets</span></a>
     <div class="footer-sig">Hocine Benbara · <span>2025</span></div>
   </footer>
 </div>
 
-<script>
-  (function(){var t=localStorage.getItem('theme')||'dark';var l=localStorage.getItem('lang')||'en';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);})();
-  document.addEventListener('DOMContentLoaded',function(){var t=document.documentElement.getAttribute('data-theme');var l=document.documentElement.getAttribute('data-lang');document.getElementById('themeBtn').textContent=t==='dark'?'☀':'🌙';document.getElementById('langBtn').textContent=l==='en'?'FR':'EN';});
-  function toggleTheme(){var html=document.documentElement;var isDark=html.getAttribute('data-theme')==='dark';var next=isDark?'light':'dark';html.setAttribute('data-theme',next);document.getElementById('themeBtn').textContent=isDark?'🌙':'☀';localStorage.setItem('theme',next);}
-  function toggleLang(){var html=document.documentElement;var isEN=html.getAttribute('data-lang')==='en';var next=isEN?'fr':'en';html.setAttribute('data-lang',next);html.setAttribute('lang',next);document.getElementById('langBtn').textContent=isEN?'EN':'FR';localStorage.setItem('lang',next);}
-  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.08});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
-</script>
+<script src="../js/main.js"></script>
 </body>
 </html>

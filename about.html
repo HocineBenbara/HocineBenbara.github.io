@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hocine Benbara – Spécialiste en qualité logicielle. Automatisation des tests ERP sur Dynamics 365 Business Central, SAP S/4HANA, Oracle JD Edwards, Odoo 19 et ERPNext 16 avec Playwright, Selenium, Postman et k6. Tests web avec Cypress.">
+  <meta name="author" content="Hocine Benbara">
+  <title>À propos · Hocine Benbara</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="À propos · Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/about.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
+
+  <!-- ═══ RESTAURATION IMMÉDIATE DES PRÉFÉRENCES (avant le rendu) ═══ -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'dark';
+      var l = localStorage.getItem('lang')  || 'en';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-lang',  l);
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=portfolio-pages">
+
+  <link rel="stylesheet" href="css/scroll-top.css">
+  <script defer src="js/scroll-top.js"></script>
+  <script defer src="js/menu.js"></script>
+  <style>
+    .about-grid > * { min-width: 0; }
+    @media (max-width: 400px) {
+      .stats-grid .stat-card { padding-inline: .75rem; }
+      .stats-grid .stat-num { font-size: clamp(1.35rem, 6.75vw, 2rem); }
+    }
+  </style>
+</head>
+<body class="subpage">
+
+<div class="grid-bg"></div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="index.html">// hocine.benbara</a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="guide.html">Guide</a></li>
+    <li><a href="side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="trailhead.html">Trailhead</a></li>
+    <li><a href="articles/index.html">Articles</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl-btn" id="langBtn" onclick="toggleLang()" title="Switch language">FR</button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☀</button>
+  </div>
+</nav>
+
+<main>
+<section id="about" class="section">
+  <div class="section-header reveal">
+    <h1 class="section-title"><span class="en">About Me</span><span class="fr">À propos</span></h1>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="status-dot">
+        <div class="dot"></div>
+        <span class="en">Available to help</span>
+        <span class="fr">Disponible pour aider</span>
+      </div>
+      <p class="en">I'm a <strong>Software Quality Specialist</strong> focused on detecting anomalies and weaknesses in software, websites and games. I design, automate and execute test scenarios to ensure every release is reliable and robust.</p>
+      <p class="fr">Je suis un <strong>spécialiste en qualité logicielle</strong> axé sur la détection des anomalies et des faiblesses dans les logiciels, sites web et jeux vidéo. Je conçois, automatise et exécute des scénarios de tests pour garantir la fiabilité de chaque livraison.</p>
+
+      <p class="en">I've built automation frameworks using <strong>Playwright (TypeScript)</strong> for web apps
+      and <strong>FlaUI (C#/NUnit)</strong> for WPF desktop interfaces — both following the Page Object Model
+      and connecting natively to <strong>Zephyr Scale</strong> for execution tracking.</p>
+      <p class="fr">J'ai construit des frameworks en <strong>Playwright (TypeScript)</strong> pour le web
+      et <strong>FlaUI (C#/NUnit)</strong> pour les interfaces WPF — les deux suivent le Page Object Model
+      et s'intègrent nativement à <strong>Zephyr Scale</strong> pour le suivi des exécutions.</p>
+
+      <p class="en">I also use <strong>Cypress</strong> for web testing. I share my approach in <a href="articles/cypress.html" style="color:var(--accent)">my article on Cypress</a>.</p>
+      <p class="fr">J’utilise aussi <strong>Cypress</strong> pour les tests web. Je présente mon approche dans <a href="articles/cypress.html" style="color:var(--accent)">mon article sur Cypress</a>.</p>
+
+      <p class="en">I believe quality is a shared responsibility, and I focus on building
+      <strong>maintainable, readable, and reliable</strong> test suites that last.</p>
+      <p class="fr">La qualité est une responsabilité partagée. Je me concentre sur la création de suites
+      de tests <strong>maintenables, lisibles et fiables</strong> qui durent dans le temps.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label"><span class="en">Years QA Experience</span><span class="fr">Ans d'expérience QA</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label"><span class="en">Automation Frameworks</span><span class="fr">Frameworks auto.</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label"><span class="en">Zephyr Integration</span><span class="fr">Intégration Zephyr</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BDD</div>
+        <div class="stat-label"><span class="en">First Approach</span><span class="fr">Approche BDD d'abord</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+
+<section id="contact" class="section">
+  <div class="section-header">
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <h2 class="contact-title">
+      <span class="en">Available to Help</span>
+      <span class="fr">Disponible pour vous aider</span>
+    </h2>
+    <p class="contact-subtitle">
+      <span class="en">Need a hand with QA? I'm happy to help with test strategy, test automation (Playwright, Cypress, Selenium, FlaUI), API testing or CI/CD integration. Feel free to reach out.</span>
+      <span class="fr">Besoin d'un coup de main en QA ? Je suis disponible pour aider sur la stratégie de tests, l'automatisation (Playwright, Cypress, Selenium, FlaUI), les tests d'API ou l'intégration CI/CD. N'hésitez pas à me contacter.</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:contact@hocine.ca" class="btn-primary" onclick="if (window.openMailModal) openMailModal(event)">
+        ✉ contact@hocine.ca
+      </a>
+      <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
+      <a href="https://www.linkedin.com/in/hocine-benbara-949aa5269/" class="btn-outline" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+    </div>
+  </div>
+</section>
+<script src="js/contact.js"></script>
+<footer>
+  <p>
+    Hocine Benbara &nbsp;·&nbsp;
+    <span class="en">Software Quality Specialist</span><span class="fr">Spécialiste en qualité logicielle</span>
+    &nbsp;·&nbsp;
+    <span class="en">Built with <span>♥</span></span><span class="fr">Fait avec <span>♥</span></span>
+    &nbsp;·&nbsp; 2026
+  </p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

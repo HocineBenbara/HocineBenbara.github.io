@@ -6,6 +6,14 @@
   <meta name="description" content="FlaUI WPF Desktop Automation Framework – C#, NUnit, UIA3, Zephyr Scale, GitHub Actions.">
   <meta name="author" content="Hocine Benbara">
   <title>FlaUI WPF Automation – Hocine Benbara</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FlaUI WPF Automation – Hocine Benbara">
+  <meta property="og:url" content="https://hocine.ca/projects/flaui-wpf-automation.html">
+  <meta property="og:image" content="https://hocine.ca/assets/og-hocine-benbara.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hocine Benbara – Spécialiste en qualité logicielle · Automatisation des tests ERP, web et desktop">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
@@ -51,15 +59,31 @@
     .nav-back { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--muted); text-decoration:none; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; }
     .nav-back:hover { color:var(--accent); }
     @media(max-width:600px){ .proj-wrapper{padding:6rem 1.25rem 4rem;} .proj-footer{flex-direction:column;gap:1rem;} }
+    @media (max-width: 600px) {
+      h1.proj-title { font-size: clamp(1.2rem, 6vw, 1.9rem); }
+    }
   </style>
   <link rel="stylesheet" href="../css/scroll-top.css">
   <script defer src="../js/scroll-top.js"></script>
+  <script defer src="../js/menu.js"></script>
 </head>
 <body>
 <div class="grid-bg"></div>
-<nav>
+<nav class="detail-nav">
   <a href="../index.html" class="nav-logo">// hocine.benbara</a>
   <a href="index.html" class="nav-back">← <span class="en">Projects</span><span class="fr">Projets</span></a>
+  <button type="button" class="ctrl-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+  <ul class="nav-links" id="site-menu">
+    <li><a href="../about.html"><span class="en">About</span><span class="fr">À propos</span></a></li>
+    <li><a href="../skills.html"><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+    <li><a href="../projects/index.html"><span class="en">Projects</span><span class="fr">Projets QA</span></a></li>
+    <li><a href="../guide.html">Guide</a></li>
+    <li><a href="../side.html"><span class="en">Apps</span><span class="fr">Applis</span></a></li>
+    <li><a href="../qa-tools.html"><span class="en">QA Tools</span><span class="fr">Outils QA</span></a></li>
+    <li><a href="../trailhead.html">Trailhead</a></li>
+    <li><a href="../articles/index.html">Articles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
   <div class="nav-controls">
     <button class="ctrl-btn" id="langBtn"  onclick="toggleLang()">FR</button>
     <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
@@ -221,21 +245,285 @@
       </div>
     </section>
 
+    <h2><span class="en">Code samples</span><span class="fr">Exemples de code</span></h2>
+  <div id="flaui-code" class="code-block reveal" style="margin-top:1.5rem">
+    <div class="code-tabs">
+      <button class="code-tab active" onclick="switchTab(this,'tab-testbase')">TestBase.cs</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-zephyrhelper')">ZephyrHelper.cs</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-zephyrbase')">ZephyrTestBase.cs</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-loginpagecs')">LoginPage.cs</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-loginspec')">LoginSpec.cs</button>
+      <button class="code-tab" onclick="switchTab(this,'tab-testconfig')">TestConfig.cs</button>
+    </div>
+
+    <div id="tab-testbase" class="code-content active"><pre>
+<span class="cm">/// Classe de base pour tous les tests FlaUI.</span>
+[<span class="cls">TestFixture</span>]
+<span class="kw">public abstract class</span> <span class="cls">TestBase</span>
+{
+    <span class="kw">protected</span> <span class="cls">Application</span>    App;
+    <span class="kw">protected</span> <span class="cls">UIA3Automation</span> Automation;
+    <span class="kw">protected</span> <span class="cls">Window</span>          MainWindow;
+
+    <span class="kw">protected virtual string</span> AppPath        <span class="op">=&gt;</span> <span class="cls">TestConfig</span>.AppExecutablePath;
+    <span class="kw">protected virtual int</span>    WindowTimeoutMs <span class="op">=&gt;</span> <span class="cls">TestConfig</span>.DefaultTimeoutMs;
+
+    [<span class="cls">SetUp</span>]
+    <span class="kw">public virtual void</span> <span class="fn">SetUp</span>()
+    {
+        Automation = <span class="kw">new</span> <span class="cls">UIA3Automation</span>();
+        App        = <span class="cls">Application</span>.<span class="fn">Launch</span>(AppPath);
+        MainWindow = App.<span class="fn">GetMainWindow</span>(Automation,
+                        <span class="cls">TimeSpan</span>.<span class="fn">FromMilliseconds</span>(WindowTimeoutMs));
+        <span class="cls">Assert</span>.<span class="fn">IsNotNull</span>(MainWindow, <span class="str">"Fenêtre principale introuvable."</span>);
+        <span class="fn">OnSetUp</span>();
+    }
+
+    [<span class="cls">TearDown</span>]
+    <span class="kw">public virtual void</span> <span class="fn">TearDown</span>()
+    {
+        <span class="fn">OnTearDown</span>();
+        <span class="fn">CaptureScreenshotOnFailure</span>();
+        <span class="fn">CloseApp</span>();
+    }
+
+    <span class="kw">protected virtual void</span> <span class="fn">OnSetUp</span>()   { }
+    <span class="kw">protected virtual void</span> <span class="fn">OnTearDown</span>() { }
+
+    <span class="kw">private void</span> <span class="fn">CaptureScreenshotOnFailure</span>()
+    {
+        <span class="kw">if</span> (<span class="cls">TestContext</span>.CurrentContext.Result.Outcome.Status == <span class="cls">TestStatus</span>.Failed)
+        {
+            <span class="kw">var</span> dir  = <span class="cls">Path</span>.<span class="fn">Combine</span>(<span class="cls">TestConfig</span>.ArtifactsPath, <span class="str">"screenshots"</span>);
+            <span class="cls">Directory</span>.<span class="fn">CreateDirectory</span>(dir);
+            <span class="kw">var</span> file = <span class="cls">Path</span>.<span class="fn">Combine</span>(dir,
+                $<span class="str">"{TestContext.CurrentContext.Test.Name}_{DateTime.Now:yyyyMMdd_HHmmss}.png"</span>);
+            <span class="cls">Capture</span>.<span class="fn">Screen</span>().<span class="fn">ToFile</span>(file);
+            <span class="cls">TestContext</span>.<span class="fn">AddTestAttachment</span>(file, <span class="str">"Screenshot à l'échec"</span>);
+        }
+    }
+
+    <span class="kw">private void</span> <span class="fn">CloseApp</span>()
+    {
+        <span class="kw">try</span> { App?.<span class="fn">Close</span>(); Automation?.<span class="fn">Dispose</span>(); }
+        <span class="kw">catch</span> (<span class="cls">Exception</span> ex) {
+            <span class="cls">TestContext</span>.<span class="fn">WriteLine</span>($<span class="str">"[WARN] Fermeture : {ex.Message}"</span>);
+        }
+    }
+
+    <span class="kw">protected</span> <span class="cls">AutomationElement</span> <span class="fn">WaitForElement</span>(
+        <span class="cls">Func</span>&lt;<span class="cls">AutomationElement</span>&gt; finder, <span class="kw">int</span> timeoutMs = <span class="num">5000</span>)
+    {
+        <span class="kw">var</span> sw = <span class="cls">Stopwatch</span>.<span class="fn">StartNew</span>();
+        <span class="kw">while</span> (sw.ElapsedMilliseconds &lt; timeoutMs)
+        {
+            <span class="kw">try</span> { <span class="kw">var</span> el = <span class="fn">finder</span>(); <span class="kw">if</span> (el != <span class="kw">null</span>) <span class="kw">return</span> el; }
+            <span class="kw">catch</span> { }
+            <span class="cls">Thread</span>.<span class="fn">Sleep</span>(<span class="num">200</span>);
+        }
+        <span class="kw">throw new</span> <span class="cls">TimeoutException</span>($<span class="str">"Élément non trouvé après {timeoutMs} ms."</span>);
+    }
+}
+</pre></div>
+
+    <div id="tab-zephyrhelper" class="code-content"><pre>
+<span class="cm">/// Wrapper Zephyr Scale — envoie les résultats via API REST.</span>
+<span class="kw">public class</span> <span class="cls">ZephyrHelper</span>
+{
+    <span class="kw">private static readonly</span> <span class="cls">HttpClient</span> _client = <span class="kw">new</span> <span class="cls">HttpClient</span>();
+    <span class="kw">private readonly string</span> _baseUrl;
+    <span class="kw">private readonly string</span> _projectKey;
+
+    <span class="kw">public</span> <span class="fn">ZephyrHelper</span>()
+    {
+        _baseUrl    = <span class="cls">TestConfig</span>.ZephyrBaseUrl;
+        _projectKey = <span class="cls">TestConfig</span>.ZephyrProjectKey;
+        _client.DefaultRequestHeaders.Authorization =
+            <span class="kw">new</span> <span class="cls">AuthenticationHeaderValue</span>(<span class="str">"Bearer"</span>, <span class="cls">TestConfig</span>.ZephyrToken);
+    }
+
+    <span class="kw">public async</span> <span class="cls">Task</span> <span class="fn">ReportExecutionAsync</span>(
+        <span class="kw">string</span> testCaseKey, <span class="kw">string</span> status, <span class="kw">string</span> comment = <span class="str">""</span>)
+    {
+        <span class="kw">var</span> payload = <span class="kw">new</span> { projectKey = _projectKey, testCaseKey, statusName = status, comment };
+        <span class="kw">var</span> json    = <span class="cls">JsonSerializer</span>.<span class="fn">Serialize</span>(payload);
+        <span class="kw">var</span> content = <span class="kw">new</span> <span class="cls">StringContent</span>(json, <span class="cls">Encoding</span>.UTF8, <span class="str">"application/json"</span>);
+        <span class="kw">var</span> response = <span class="kw">await</span> _client.<span class="fn">PostAsync</span>($<span class="str">"{_baseUrl}/testexecutions"</span>, content);
+        <span class="cls">TestContext</span>.<span class="fn">WriteLine</span>(response.IsSuccessStatusCode
+            ? $<span class="str">"[ZEPHYR] ✓ '{status}' → {testCaseKey}"</span>
+            : $<span class="str">"[ZEPHYR] ✗ {response.StatusCode}"</span>);
+    }
+
+    <span class="kw">public void</span> <span class="fn">ReportExecution</span>(<span class="kw">string</span> key, <span class="kw">string</span> status, <span class="kw">string</span> comment = <span class="str">""</span>)
+        <span class="op">=&gt;</span> <span class="fn">ReportExecutionAsync</span>(key, status, comment).<span class="fn">GetAwaiter</span>().<span class="fn">GetResult</span>();
+
+    <span class="kw">public static class</span> <span class="cls">Status</span> {
+        <span class="kw">public const string</span> Pass = <span class="str">"Pass"</span>; <span class="kw">public const string</span> Fail = <span class="str">"Fail"</span>;
+        <span class="kw">public const string</span> Blocked = <span class="str">"Blocked"</span>; <span class="kw">public const string</span> NotExecuted = <span class="str">"Not Executed"</span>;
+    }
+}
+
+[<span class="cls">AttributeUsage</span>(<span class="cls">AttributeTargets</span>.Method)]
+<span class="kw">public class</span> <span class="cls">ZephyrTestAttribute</span> : <span class="cls">Attribute</span> {
+    <span class="kw">public string</span> TestCaseKey { <span class="kw">get</span>; }
+    <span class="kw">public</span> <span class="fn">ZephyrTestAttribute</span>(<span class="kw">string</span> key) <span class="op">=&gt;</span> TestCaseKey = key;
+}
+</pre></div>
+
+    <div id="tab-zephyrbase" class="code-content"><pre>
+<span class="cm">/// Extension de TestBase avec rapport automatique Zephyr Scale.</span>
+[<span class="cls">TestFixture</span>]
+<span class="kw">public abstract class</span> <span class="cls">ZephyrTestBase</span> : <span class="cls">TestBase</span>
+{
+    <span class="kw">private readonly</span> <span class="cls">ZephyrHelper</span> _zephyr = <span class="kw">new</span> <span class="cls">ZephyrHelper</span>();
+
+    [<span class="cls">TearDown</span>]
+    <span class="kw">public override void</span> <span class="fn">TearDown</span>()
+    {
+        <span class="fn">ReportToZephyr</span>();
+        <span class="kw">base</span>.<span class="fn">TearDown</span>();
+    }
+
+    <span class="kw">private void</span> <span class="fn">ReportToZephyr</span>()
+    {
+        <span class="kw">var</span> methodName = <span class="cls">TestContext</span>.CurrentContext.Test.MethodName;
+        <span class="kw">var</span> attr = <span class="fn">GetType</span>().<span class="fn">GetMethod</span>(methodName)?
+            .<span class="fn">GetCustomAttribute</span>&lt;<span class="cls">ZephyrTestAttribute</span>&gt;();
+        <span class="kw">if</span> (attr == <span class="kw">null</span>) <span class="kw">return</span>;
+        <span class="kw">var</span> outcome = <span class="cls">TestContext</span>.CurrentContext.Result.Outcome.Status;
+        <span class="kw">var</span> status  = outcome == <span class="cls">TestStatus</span>.Passed ? <span class="cls">ZephyrHelper</span>.Status.Pass
+                    : outcome == <span class="cls">TestStatus</span>.Failed ? <span class="cls">ZephyrHelper</span>.Status.Fail
+                    : <span class="cls">ZephyrHelper</span>.Status.Blocked;
+        _zephyr.<span class="fn">ReportExecution</span>(attr.TestCaseKey, status,
+            <span class="cls">TestContext</span>.CurrentContext.Result.Message ?? <span class="str">""</span>);
+    }
+}
+</pre></div>
+
+    <div id="tab-loginpagecs" class="code-content"><pre>
+<span class="cm">/// Page Object — Écran de connexion WPF.</span>
+<span class="kw">public class</span> <span class="cls">LoginPage</span>
+{
+    <span class="kw">private readonly</span> <span class="cls">Window</span> _window;
+    <span class="kw">public</span> <span class="fn">LoginPage</span>(<span class="cls">Window</span> window) <span class="op">=&gt;</span> _window = window;
+
+    <span class="kw">private</span> <span class="cls">TextBox</span> UsernameField <span class="op">=&gt;</span>
+        _window.<span class="fn">FindFirstDescendant</span>(cf <span class="op">=&gt;</span> cf.<span class="fn">ByAutomationId</span>(<span class="str">"txtUsername"</span>))?.<span class="fn">AsTextBox</span>();
+    <span class="kw">private</span> <span class="cls">TextBox</span> PasswordField <span class="op">=&gt;</span>
+        _window.<span class="fn">FindFirstDescendant</span>(cf <span class="op">=&gt;</span> cf.<span class="fn">ByAutomationId</span>(<span class="str">"txtPassword"</span>))?.<span class="fn">AsTextBox</span>();
+    <span class="kw">private</span> <span class="cls">Button</span> LoginButton <span class="op">=&gt;</span>
+        _window.<span class="fn">FindFirstDescendant</span>(cf <span class="op">=&gt;</span> cf.<span class="fn">ByAutomationId</span>(<span class="str">"btnLogin"</span>))?.<span class="fn">AsButton</span>();
+    <span class="kw">private</span> <span class="cls">Label</span> ErrorLabel <span class="op">=&gt;</span>
+        _window.<span class="fn">FindFirstDescendant</span>(cf <span class="op">=&gt;</span> cf.<span class="fn">ByAutomationId</span>(<span class="str">"lblError"</span>))?.<span class="fn">AsLabel</span>();
+
+    <span class="kw">public void</span> <span class="fn">Login</span>(<span class="kw">string</span> username, <span class="kw">string</span> password)
+    {
+        <span class="kw">if</span> (UsernameField != <span class="kw">null</span>) { UsernameField.<span class="fn">Click</span>(); UsernameField.Text = username; }
+        <span class="kw">if</span> (PasswordField != <span class="kw">null</span>) { PasswordField.<span class="fn">Click</span>(); PasswordField.Text = password; }
+        LoginButton?.<span class="fn">Click</span>();
+    }
+
+    <span class="kw">public bool</span>   <span class="fn">IsErrorDisplayed</span>() <span class="op">=&gt;</span> ErrorLabel?.IsEnabled == <span class="kw">true</span>;
+    <span class="kw">public string</span> <span class="fn">GetErrorMessage</span>()  <span class="op">=&gt;</span> ErrorLabel?.Text ?? <span class="cls">string</span>.Empty;
+}
+</pre></div>
+
+    <div id="tab-loginspec" class="code-content"><pre>
+[<span class="cls">TestFixture</span>][<span class="cls">Category</span>(<span class="str">"Authentication"</span>)]
+<span class="kw">public class</span> <span class="cls">LoginSpec</span> : <span class="cls">ZephyrTestBase</span>
+{
+    <span class="kw">private</span> <span class="cls">LoginPage</span> _loginPage;
+    <span class="kw">private const string</span> ValidUsername = <span class="str">"admin"</span>;
+    <span class="kw">private const string</span> ValidPassword = <span class="str">"Admin@123"</span>;
+    <span class="kw">private const string</span> WrongPassword = <span class="str">"mauvais_mdp"</span>;
+
+    <span class="kw">protected override void</span> <span class="fn">OnSetUp</span>() <span class="op">=&gt;</span> _loginPage = <span class="kw">new</span> <span class="cls">LoginPage</span>(MainWindow);
+
+    [<span class="cls">Test</span>][<span class="cls">ZephyrTest</span>(<span class="str">"PROJ-T01"</span>)]
+    [<span class="cls">Description</span>(<span class="str">"Connexion réussie avec identifiants valides"</span>)]
+    <span class="kw">public void</span> <span class="fn">Login_AvecIdentifiantsValides_ConnecteUtilisateur</span>()
+    {
+        _loginPage.<span class="fn">Login</span>(ValidUsername, ValidPassword);
+        <span class="kw">var</span> dashboard = <span class="fn">WaitForElement</span>(() <span class="op">=&gt;</span>
+            MainWindow.<span class="fn">FindFirstDescendant</span>(cf <span class="op">=&gt;</span> cf.<span class="fn">ByAutomationId</span>(<span class="str">"DashboardPanel"</span>)));
+        <span class="cls">Assert</span>.<span class="fn">IsNotNull</span>(dashboard, <span class="str">"Le dashboard doit être visible après connexion."</span>);
+    }
+
+    [<span class="cls">Test</span>][<span class="cls">ZephyrTest</span>(<span class="str">"PROJ-T02"</span>)]
+    <span class="kw">public void</span> <span class="fn">Login_AvecMauvaisMotDePasse_AfficheErreur</span>()
+    {
+        _loginPage.<span class="fn">Login</span>(ValidUsername, WrongPassword);
+        <span class="cls">Assert</span>.<span class="fn">IsTrue</span>(_loginPage.<span class="fn">IsErrorDisplayed</span>());
+    }
+
+    [<span class="cls">Test</span>][<span class="cls">ZephyrTest</span>(<span class="str">"PROJ-T03"</span>)]
+    <span class="kw">public void</span> <span class="fn">Login_ChampsVides_BoutonDesactiveOuErreur</span>()
+    {
+        _loginPage.<span class="fn">Login</span>(<span class="str">""</span>, <span class="str">""</span>);
+        <span class="cls">Assert</span>.<span class="fn">IsTrue</span>(_loginPage.<span class="fn">IsErrorDisplayed</span>());
+    }
+}
+</pre></div>
+
+    <div id="tab-testconfig" class="code-content"><pre>
+<span class="kw">public static class</span> <span class="cls">TestConfig</span>
+{
+    <span class="kw">public static string</span> AppExecutablePath <span class="op">=&gt;</span>
+        <span class="cls">Environment</span>.<span class="fn">GetEnvironmentVariable</span>(<span class="str">"WPFAUTOMATION_EXE_PATH"</span>)
+        ?? <span class="str">@"C:\Apps\YourWpfApp\YourWpfApp.exe"</span>;
+
+    <span class="kw">public static string</span> ArtifactsPath <span class="op">=&gt;</span>
+        <span class="cls">Environment</span>.<span class="fn">GetEnvironmentVariable</span>(<span class="str">"TEST_ARTIFACTS_PATH"</span>)
+        ?? <span class="cls">Path</span>.<span class="fn">Combine</span>(<span class="cls">AppDomain</span>.CurrentDomain.BaseDirectory, <span class="str">"TestArtifacts"</span>);
+
+    <span class="kw">public static int</span>    DefaultTimeoutMs <span class="op">=&gt;</span> <span class="num">10_000</span>;
+
+    <span class="kw">public static string</span> ZephyrBaseUrl <span class="op">=&gt;</span>
+        <span class="cls">Environment</span>.<span class="fn">GetEnvironmentVariable</span>(<span class="str">"ZEPHYR_BASE_URL"</span>)
+        ?? <span class="str">"https://api.zephyrscale.smartbear.com/v2"</span>;
+
+    <span class="kw">public static string</span> ZephyrToken <span class="op">=&gt;</span>
+        <span class="cls">Environment</span>.<span class="fn">GetEnvironmentVariable</span>(<span class="str">"ZEPHYR_TOKEN"</span>)
+        ?? <span class="kw">throw new</span> <span class="cls">InvalidOperationException</span>(<span class="str">"ZEPHYR_TOKEN manquant."</span>);
+
+    <span class="kw">public static string</span> ZephyrProjectKey <span class="op">=&gt;</span>
+        <span class="cls">Environment</span>.<span class="fn">GetEnvironmentVariable</span>(<span class="str">"ZEPHYR_PROJECT_KEY"</span>) ?? <span class="str">"PROJ"</span>;
+}
+</pre></div>
+  </div><!-- /flaui-code -->
   </div>
 
+  <section id="contact" class="section">
+  <div class="section-header">
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <h2 class="contact-title">
+      <span class="en">Available to Help</span>
+      <span class="fr">Disponible pour vous aider</span>
+    </h2>
+    <p class="contact-subtitle">
+      <span class="en">Need a hand with QA? I'm happy to help with test strategy, test automation (Playwright, Cypress, Selenium, FlaUI), API testing or CI/CD integration. Feel free to reach out.</span>
+      <span class="fr">Besoin d'un coup de main en QA ? Je suis disponible pour aider sur la stratégie de tests, l'automatisation (Playwright, Cypress, Selenium, FlaUI), les tests d'API ou l'intégration CI/CD. N'hésitez pas à me contacter.</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:contact@hocine.ca" class="btn-primary" onclick="if (window.openMailModal) openMailModal(event)">
+        ✉ contact@hocine.ca
+      </a>
+      <a href="https://github.com/HocineBenbara" class="btn-outline" target="_blank">↗ GitHub</a>
+      <a href="https://www.linkedin.com/in/hocine-benbara-949aa5269/" class="btn-outline" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+    </div>
+  </div>
+</section>
+<script src="../js/contact.js"></script>
   <footer class="proj-footer reveal">
     <a href="index.html" class="footer-back">← <span class="en">All Projects</span><span class="fr">Tous les projets</span></a>
     <div class="footer-sig">Hocine Benbara · <span>2025</span></div>
   </footer>
 </div>
 
-<script>
-  (function(){var t=localStorage.getItem('theme')||'dark';var l=localStorage.getItem('lang')||'en';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);})();
-  document.addEventListener('DOMContentLoaded',function(){var t=document.documentElement.getAttribute('data-theme');var l=document.documentElement.getAttribute('data-lang');document.getElementById('themeBtn').textContent=t==='dark'?'☀':'🌙';document.getElementById('langBtn').textContent=l==='en'?'FR':'EN';});
-  function toggleTheme(){var html=document.documentElement;var isDark=html.getAttribute('data-theme')==='dark';var next=isDark?'light':'dark';html.setAttribute('data-theme',next);document.getElementById('themeBtn').textContent=isDark?'🌙':'☀';localStorage.setItem('theme',next);}
-  function toggleLang(){var html=document.documentElement;var isEN=html.getAttribute('data-lang')==='en';var next=isEN?'fr':'en';html.setAttribute('data-lang',next);html.setAttribute('lang',next);document.getElementById('langBtn').textContent=isEN?'EN':'FR';localStorage.setItem('lang',next);}
-  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.08});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
-</script>
+<script src="../js/main.js"></script>
 </body>
 </html>
