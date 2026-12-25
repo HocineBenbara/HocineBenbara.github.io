@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERPNext 16 · REST QA Lab — Hocine Benbara</title>
+<meta name="description" content="Hocine Benbara tests ERPNext 16 sales orders, permissions and partial billing with Postman and Newman. Five demos and three real API reports.">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+main{position:relative;max-width:1120px;margin:auto;padding:7rem 5% 4rem;font:14px/1.7 'JetBrains Mono',monospace}
+h1,h2,strong{font-family:Syne,sans-serif;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h2{font-size:1.5rem;margin:12px 0 18px}
+p{max-width:80ch;margin:14px 0}
+main a{color:var(--accent);text-underline-offset:4px}
+[data-theme=light] main a,[data-theme=light] .kicker{color:#006944}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats,.pair{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.stats{grid-template-columns:repeat(4,1fr);margin:32px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.stats .box{font-size:12px}
+strong{display:block;font-size:clamp(24px,3vw,36px);margin-bottom:6px}
+button{cursor:pointer}
+section{margin:36px 0}.note{font-size:12px;opacity:.85}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080c10;border-radius:6px;margin:14px 0}
+[data-theme=light] main .tag{color:#006944}
+main .link-btn{font-size:12px;padding:10px 14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stats,.pair{gap:10px}main{padding-top:6rem}}
+figure{margin:0}.box{min-width:0}#demo{scroll-margin-top:6rem}.stats strong{color:var(--accent)}[data-theme=light] .stats strong{color:#006944}main .link-btn-primary{color:#071d18;background:var(--accent)}main .link-btn-primary:hover{filter:brightness(1.12)}main .link-btn{overflow-wrap:anywhere}main{overflow-wrap:break-word}
+video{object-fit:contain}main .link-btn{white-space:normal}main .flex{row-gap:12px}</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="../#erp-projects">// hocine.benbara</a>
+<div class="nav-controls"><button class="ctrl-btn" id="language">FR</button><button class="ctrl-btn" id="theme" aria-label="Theme">☀</button></div></nav>
+<main>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+
+<div class="kicker" style="margin-top:32px">ERPNext 16.64.1 · Frappe 16.68.0</div>
+<h1>ERPNext REST QA Lab</h1>
+<p><span class="en">Can a third invoice slip through after an order is fully billed?</span><span class="fr">Une troisième facture peut-elle passer après deux factures partielles ?</span> <span class="en">I tested the sales API on a real ERPNext instance and checked the saved documents after each step.</span><span class="fr">J’ai testé l’API de vente sur une instance réelle d’ERPNext et relu les documents enregistrés après chaque étape.</span></p>
+<div class="flex"><span class="tag">Postman</span><span class="tag">Newman</span><span class="tag">JavaScript</span><span class="tag">Playwright</span><span class="tag">Docker Compose</span></div>
+<div class="stats"><div class="box"><strong>30</strong><span class="en">Runner requests</span><span class="fr">Requêtes du Runner</span></div><div class="box"><strong>63/63</strong><span class="en">Postman tests passed</span><span class="fr">Tests Postman réussis</span></div><div class="box"><strong>0</strong><span class="en">Runner failures</span><span class="fr">Échec dans le Runner</span></div><div class="box"><strong>36/36</strong><span class="en">Billing assertions passed</span><span class="fr">Assertions de facturation réussies</span></div></div>
+<div class="flex"><a class="link-btn link-btn-primary" href="#demo">↗ <span class="en">Watch the demos</span><span class="fr">Voir les démos</span></a><a class="link-btn link-btn-secondary" href="#reports">↗ <span class="en">Test reports</span><span class="fr">Rapports de test</span></a><a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/ERPNext-REST-QA-Lab">↗ GitHub</a><a class="link-btn link-btn-secondary" href="https://github.com/HocineBenbara/ERPNext-REST-QA-Lab/tree/main/postman">↗ <span class="en">Postman collections</span><span class="fr">Collections Postman</span></a></div>
+<section id="demo"><div class="kicker">Postman Desktop · Collection Runner</div><h2><span class="en">From sales order to draft invoice</span><span class="fr">De la commande à la facture brouillon</span></h2>
+<figure class="box"><figcaption><span class="en">One run, 30 requests · 23 s · French</span><span class="fr">Une campagne de 30 requêtes · 23 s</span></figcaption><video controls playsinline preload="none" poster="erpnext/postman/runner.png" src="erpnext/postman/runner.webm"></video></figure>
+<p><span class="en">I checked that a read-only user could list orders but could not create one. After the 403 response, I searched for the unique reference to confirm that nothing was saved.</span><span class="fr">J’ai vérifié que le compte en lecture seule pouvait consulter les commandes. Après le refus de création (403), j’ai recherché la référence unique pour confirmer qu’aucune commande n’avait été enregistrée.</span></p></section>
+<section><div class="kicker">Newman · ERPNext</div><h2><span class="en">What happens after 100% billing?</span><span class="fr">Que se passe-t-il après facturation à 100 % ?</span></h2>
+<figure class="box"><figcaption><span class="en">Partial billing and overbilling · 19 s · French</span><span class="fr">Facturation partielle et dépassement · 19 s</span></figcaption><video controls playsinline preload="none" poster="erpnext/billing/preview.png" src="erpnext/billing/demonstration.webm"></video></figure>
+<p><span class="en">On a separate CAD 200 order, I submitted two CAD 100 invoices. ERPNext rejected a third invoice with HTTP 417 (OverAllowanceError). I verified that the billed amount stayed at CAD 200 and only two invoices existed.</span><span class="fr">Sur une commande distincte de 200 CAD, j’ai soumis deux factures de 100 CAD. ERPNext a refusé la troisième avec le code HTTP 417 (OverAllowanceError). J’ai vérifié que le montant facturé restait à 200 CAD et que seules deux factures existaient.</span></p></section>
+<section id="reports" style="scroll-margin-top:6rem" class="box"><h2><span class="en">Three real API runs</span><span class="fr">Trois campagnes sur l’API réelle</span></h2><div class="flex"><a class="link-btn link-btn-secondary" href="erpnext/billing/index.html">↗ <span class="en">Billing</span><span class="fr">Facturation</span></a><a class="link-btn link-btn-secondary" href="erpnext/real-1/index.html">↗ <span class="en">Sales run 1</span><span class="fr">Vente 1</span></a><a class="link-btn link-btn-secondary" href="erpnext/real-2/index.html">↗ <span class="en">Sales run 2</span><span class="fr">Vente 2</span></a></div>
+<p><span class="en">Each sales run passed 63 assertions. The separate billing run passed 36. Expand a report row to see the checks. Reports and videos are in French.</span><span class="fr">Chaque campagne de vente a réussi 63 assertions. La campagne de facturation en a réussi 36. Dépliez les lignes des rapports pour consulter les contrôles.</span></p><p class="note"><span class="en">All business data is fictional. GitHub Actions runs the simulated API only.</span><span class="fr">Les données métier sont fictives. GitHub Actions exécute uniquement la simulation.</span></p></section>
+<section><h2><span class="en">Writing and reviewing API tests</span><span class="fr">Écrire et vérifier les tests API</span></h2><div class="pair"><figure class="box"><figcaption><span class="en">Postman · Ping and assertions</span><span class="fr">Postman · Ping et assertions</span></figcaption><video controls playsinline preload="none" poster="erpnext/postman/ok.png" src="erpnext/postman/ok.webm"></video></figure><figure class="box"><figcaption><span class="en">Postman · Guest access denied</span><span class="fr">Postman · Refus de l’accès invité</span></figcaption><video controls playsinline preload="none" poster="erpnext/postman/guest.png" src="erpnext/postman/guest.webm"></video></figure></div>
+<figure class="box"><figcaption><span class="en">Playwright · Newman report walkthrough</span><span class="fr">Playwright · Lecture du rapport Newman</span></figcaption><video controls playsinline preload="none" poster="erpnext/real-2/evidence/02-workflow.png" src="erpnext/real-2/evidence/demonstration.webm"></video></figure></section>
+<a href="../#erp-projects">← <span class="en">Back to projects</span><span class="fr">Retour aux projets</span></a>
+</main>
+<script>
+const root=document.documentElement;
+const get=id=>document.getElementById(id);
+function display(lang,theme){
+  root.lang=root.dataset.lang=lang;
+  root.dataset.theme=theme;
+  get('language').textContent=lang==='en'?'FR':'EN';
+  get('theme').textContent=theme==='dark'?'☀':'☾';
+  get('theme').ariaLabel=lang==='en'?'Switch theme':'Changer de thème';
+
+}
+function change(lang,theme){
+  display(lang,theme);
+  localStorage.setItem('lang',lang);
+  localStorage.setItem('theme',theme);
+}
+get('language').onclick=()=>change(root.lang==='en'?'fr':'en',root.dataset.theme);
+get('theme').onclick=()=>change(root.lang,root.dataset.theme==='dark'?'light':'dark');
+
+display(localStorage.getItem('lang')||'en',localStorage.getItem('theme')||'dark');
+</script>
+</body></html>

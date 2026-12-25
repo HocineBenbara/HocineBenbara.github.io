@@ -172,6 +172,8 @@ nav {
   [data-theme="light"] .erp-platforms > span:first-child { --highlight: #1d55c4; }
   [data-theme="light"] .erp-platforms > span:nth-child(2) { --highlight: #007451; }
   [data-theme="light"] .erp-platforms > span:nth-child(3) { --highlight: #984900; }
+  .erp-platforms > span:nth-child(5) { --highlight: #70e1c5; --sweep: sweep-erpnext; }
+  [data-theme="light"] .erp-platforms > span:nth-child(5) { --highlight: #006944; }
   .erp-platforms > span:nth-child(4) { --highlight: #e1a6ed; --sweep: sweep-odoo; }
   [data-theme="light"] .erp-platforms > span:nth-child(4) { --highlight: #78387f; }
   @supports (background-clip: text) {
@@ -193,6 +195,10 @@ nav {
 @keyframes sweep-sap {
   0%, 41% { background-position-x: -6em; }
   72%, 100% { background-position-x: calc(100% + 6em); }
+}
+@keyframes sweep-erpnext {
+  0%, 83% { background-position-x: -6em; }
+  100% { background-position-x: calc(100% + 6em); }
 }
 @keyframes sweep-odoo {
   0%, 77% { background-position-x: -6em; }
