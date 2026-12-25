@@ -398,7 +398,9 @@ nav {
   background: linear-gradient(135deg, rgba(0,229,160,0.04), transparent);
 }
 
+.code-preview code { font: inherit; }
 .code-preview {
+  margin: 0; min-width: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.67rem; color: var(--muted);
   line-height: 1.9; text-align: left;
@@ -668,7 +670,7 @@ nav {
 .article-card:hover { border-color: var(--accent); transform: translateX(4px); }
 .article-date {
   font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--muted);
-  writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.08em;
+  writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.08em; white-space: nowrap;
 }
 .article-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
 .article-desc { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--muted); }
@@ -749,7 +751,7 @@ footer span { color: var(--accent); }
   .section { padding: 4rem 1.25rem; }
   .about-grid, .skills-grid, .projects-grid, .side-grid { grid-template-columns: 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
-  .project-card.featured .project-visual { display: none; }
+  .project-card.featured .project-visual { min-width: 0; padding: 1rem; }
   .guide-chapters, .checklist-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .contact-inner { padding: 2rem; }

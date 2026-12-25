@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=erpnext16">
+  <link rel="stylesheet" href="css/styles.css?v=playwright-code">
 
   <link rel="stylesheet" href="css/scroll-top.css">
   <script defer src="js/scroll-top.js"></script>
@@ -306,8 +306,7 @@
     <!-- ── Playwright FEATURED ── -->
     <div class="project-card featured reveal">
       <div class="project-visual">
-        <div class="code-preview">
-<span class="cm">// fixtures/baseTest.ts</span>
+        <pre class="code-preview"><code><span class="cm">// fixtures/baseTest.ts</span>
 <span class="kw">import</span> { test <span class="kw">as</span> base } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
 <span class="kw">import</span> { <span class="cls">LoginPage</span> } <span class="kw">from</span> <span class="str">'../pages/LoginPage'</span>;
 
@@ -316,8 +315,7 @@
     <span class="kw">const</span> lp = <span class="kw">new</span> <span class="cls">LoginPage</span>(page);
     <span class="kw">await</span> <span class="fn">use</span>(lp);
   },
-});
-        </div>
+});</code></pre>
       </div>
       <div class="project-body">
         <div class="project-type">🎭 Playwright · TypeScript · Web</div>
@@ -936,7 +934,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
       <div class="project-stack" style="margin-bottom:0">
         <span class="tag blue">JavaScript</span>
         <span class="tag blue">Open-Meteo API</span>
-        <span class="tag">Géolocalisation</span>
+        <span class="tag"><span class="en">Geolocation</span><span class="fr">Géolocalisation</span></span>
         <span class="tag">PWA-ready</span>
         <span class="tag">GitHub Pages</span>
       </div>
@@ -1339,7 +1337,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
 
   <!-- Ce conteneur sera rempli automatiquement par le JavaScript -->
   <div id="articles-container" class="articles-grid">
-    <p style="text-align:center; color: var(--muted); grid-column: 1 / -1;">Chargement des articles...</p>
+    <p style="text-align:center; color: var(--muted); grid-column: 1 / -1;"><span class="en">Loading articles…</span><span class="fr">Chargement des articles…</span></p>
   </div>
 
   <!-- Voir tous les articles -->
@@ -1585,10 +1583,14 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
       const container = document.getElementById('articles-container');
       let html = '';
 
+      const dateOptions = { month: 'long', year: 'numeric', timeZone: 'UTC' };
+      const enDate = new Intl.DateTimeFormat('en-CA', dateOptions);
+      const frDate = new Intl.DateTimeFormat('fr-CA', dateOptions);
       articles.forEach(article => {
+        const date = new Date(article.date);
         html += `
         <a href="articles/${article.slug}" class="article-card reveal" target="_blank" data-timestamp="${article.date}">
-          <div class="article-date">${article.month} ${article.year}</div>
+          <time class="article-date" datetime="${article.date}"><span class="en">${enDate.format(date)}</span><span class="fr">${frDate.format(date)}</span></time>
           <div>
             <div class="article-title">
               <span class="en">${article.title_en}</span>
@@ -1610,7 +1612,7 @@ test.<span class="fn">describe</span>(<span class="str">'Login Tests'</span>, ()
       console.error("Erreur lors du chargement des articles :", error);
       const container = document.getElementById('articles-container');
       if (container) {
-        container.innerHTML = `<p style="text-align:center; color: var(--muted); grid-column: 1 / -1;">Impossible de charger les articles.</p>`;
+        container.innerHTML = `<p style="text-align:center; color: var(--muted); grid-column: 1 / -1;"><span class="en">Unable to load articles.</span><span class="fr">Impossible de charger les articles.</span></p>`;
       }
     }
   }
