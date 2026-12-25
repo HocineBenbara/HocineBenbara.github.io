@@ -11,8 +11,8 @@ window.ARTICLES = [
       "Selenium",
       "Business Central"
     ],
-    "title_en": "Business Central ? Playwright vs Selenium",
-    "title_fr": "Business Central ? Playwright vs Selenium",
+    "title_en": "Business Central · Playwright vs Selenium",
+    "title_fr": "Business Central · Playwright vs Selenium",
     "desc_en": "The invoice was posted, but the test failed. How I verified the order without billing it twice.",
     "desc_fr": "La facture était créée, mais le test avait échoué. Comment j’ai vérifié la commande sans la facturer deux fois."
   },
