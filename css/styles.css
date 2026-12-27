@@ -160,31 +160,33 @@ nav {
   font: 500 0.76rem/1.5 'JetBrains Mono', monospace;
   text-transform: uppercase; letter-spacing: 0.08em;
 }
-.hero-erp:is(:hover, :focus-visible) .erp-label { text-decoration: underline; text-underline-offset: 4px; }
+.erp-platforms a, .erp-label { text-decoration: none; }
+.erp-platforms a { color: inherit; }
+.erp-platforms a:is(:hover, :focus-visible), .erp-label:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 .erp-platforms {
   display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem;
   font-weight: 700; font-size: 1.05rem;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .erp-platforms > span:first-child { --highlight: #79b8ff; --sweep: sweep-dynamics; }
-  .erp-platforms > span:nth-child(2) { --highlight: #00e5a0; --sweep: sweep-sap; }
-  .erp-platforms > span:nth-child(3) { --highlight: #ffb454; --sweep: sweep-oracle; }
-  [data-theme="light"] .erp-platforms > span:first-child { --highlight: #1d55c4; }
-  [data-theme="light"] .erp-platforms > span:nth-child(2) { --highlight: #007451; }
-  [data-theme="light"] .erp-platforms > span:nth-child(3) { --highlight: #984900; }
-  .erp-platforms > span:nth-child(5) { --highlight: #70e1c5; --sweep: sweep-erpnext; }
-  [data-theme="light"] .erp-platforms > span:nth-child(5) { --highlight: #006944; }
-  .erp-platforms > span:nth-child(4) { --highlight: #e1a6ed; --sweep: sweep-odoo; }
-  [data-theme="light"] .erp-platforms > span:nth-child(4) { --highlight: #78387f; }
+  .erp-platforms > a:nth-child(-n+2) { --highlight: #79b8ff; --sweep: sweep-dynamics; }
+  .erp-platforms > a:nth-child(3) { --highlight: #00e5a0; --sweep: sweep-sap; }
+  .erp-platforms > a:nth-child(4) { --highlight: #ffb454; --sweep: sweep-oracle; }
+  [data-theme="light"] .erp-platforms > a:nth-child(-n+2) { --highlight: #1d55c4; }
+  [data-theme="light"] .erp-platforms > a:nth-child(3) { --highlight: #007451; }
+  [data-theme="light"] .erp-platforms > a:nth-child(4) { --highlight: #984900; }
+  .erp-platforms > a:nth-child(6) { --highlight: #70e1c5; --sweep: sweep-erpnext; }
+  [data-theme="light"] .erp-platforms > a:nth-child(6) { --highlight: #006944; }
+  .erp-platforms > a:nth-child(5) { --highlight: #e1a6ed; --sweep: sweep-odoo; }
+  [data-theme="light"] .erp-platforms > a:nth-child(5) { --highlight: #78387f; }
   @supports (background-clip: text) {
-    .erp-platforms span span {
+    .erp-platforms a span {
       background: linear-gradient(90deg, transparent, var(--highlight) 35% 65%, transparent)
                   no-repeat -6em 0 / 6em 100% var(--text);
       background-clip: text;
       color: transparent;
       animation: var(--sweep) 6s linear infinite;
     }
-    .hero-erp:is(:hover, :focus-visible) .erp-platforms span span { animation-play-state: paused; }
+    .hero-erp:is(:hover, :focus-visible) .erp-platforms a span { animation-play-state: paused; }
   }
 }
 /* Overlap the edges of the gradient as it passes between names. */
@@ -810,7 +812,8 @@ footer span { color: var(--accent); }
 
 .menu-toggle { display: none; }
 @media (min-width: 1151px) {
-  .detail-nav .nav-links li:not(:last-child) { display: none; }
+  .detail-nav .nav-back { display: none; }
+  .nav-links { gap: clamp(.65rem, 1.5vw, 1.6rem); }
 }
 @media (max-width: 1150px) {
   nav.menu-ready { flex-wrap: nowrap; gap: .5rem; padding: .65rem 1rem; }
