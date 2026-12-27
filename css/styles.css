@@ -812,7 +812,7 @@ footer span { color: var(--accent); }
 
 .menu-toggle { display: none; }
 @media (min-width: 1151px) {
-  .detail-nav .nav-back { display: none; }
+  .page-nav .nav-back { display: none; }
   .nav-links { gap: clamp(.65rem, 1.5vw, 1.6rem); }
 }
 @media (max-width: 1150px) {
@@ -845,7 +845,7 @@ footer span { color: var(--accent); }
 
 @media (max-width: 600px) {
   #contact.section { padding: 2rem 1rem; }
-  .detail-nav ~ * #contact.section { padding-inline: 0; }
+  .page-nav ~ * #contact.section { padding-inline: 0; }
   #contact .section-header { margin-bottom: 1.25rem; }
   #contact .contact-inner { padding: 1.25rem 1rem; }
   #contact .contact-title { font-size: 1.55rem; }
